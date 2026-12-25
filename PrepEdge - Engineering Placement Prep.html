@@ -1,0 +1,3322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepEdge — Engineering Placement Prep (480 Topic-Wise Questions)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --purple: #8b5cf6;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263348;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --accent: #38bdf8;
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 999px; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 18px 90px;
+    }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 55%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      box-shadow: 0 10px 28px rgba(79, 70, 229, 0.22);
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+    .hero p { font-size: 0.93rem; opacity: 0.9; margin-top: 6px; max-width: 600px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 17px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-white { background: #fff; color: #3730a3; }
+    .btn-white:hover { background: #eef2ff; }
+    .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-glass:hover { background: rgba(255,255,255,0.25); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(139,92,246,0.25); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .badge-quant { background: var(--primary-soft); color: var(--primary); }
+    .badge-logic { background: var(--purple-soft); color: var(--purple); }
+    .badge-ps { background: var(--success-soft); color: var(--success); }
+    .badge-easy { background: var(--success-soft); color: var(--success); }
+    .badge-medium { background: var(--warning-soft); color: var(--warning); }
+    .badge-hard { background: var(--danger-soft); color: var(--danger); }
+
+    /* Grids */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .stat-value { font-size: 1.9rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.03em; }
+    .stat-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+    .dash-split {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 860px) { .dash-split { grid-template-columns: 1fr; } }
+
+    .progress-row { margin-bottom: 16px; }
+    .progress-row:last-child { margin-bottom: 0; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    .progress-bar { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Topic Pills */
+    .topic-group { margin-bottom: 18px; }
+    .topic-group:last-child { margin-bottom: 0; }
+    .topic-group-title { margin-bottom: 10px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9rem; }
+    .topic-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .topic-pills-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .topic-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .topic-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .topic-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .pill-cnt {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .topic-pill.active .pill-cnt { background: rgba(255,255,255,0.22); color: #fff; }
+
+    /* Practice Hub */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      background: var(--surface);
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .select, .input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .select:focus, .input:focus { border-color: var(--primary); }
+
+    .practice-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .practice-layout { grid-template-columns: 1fr; } }
+
+    .q-list {
+      max-height: 600px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .q-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .q-item:hover { border-color: var(--primary); }
+    .q-item.active { border-color: var(--primary); background: var(--primary-soft); }
+    .q-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .q-item-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Question Card */
+    .q-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .q-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .q-text { font-size: 1.06rem; font-weight: 600; margin-bottom: 16px; white-space: pre-line; }
+    .q-code {
+      font-family: var(--mono);
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 18px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .option-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 12px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-btn.selected .option-key { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .option-btn.correct { border-color: var(--success); background: var(--success-soft); }
+    .option-btn.correct .option-key { background: var(--success); color: #fff; border-color: var(--success); }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .option-btn.wrong .option-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .explanation-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .explanation-box h4 { font-size: 0.92rem; margin-bottom: 6px; }
+    .explanation-box p { font-size: 0.89rem; color: var(--text-muted); white-space: pre-line; }
+    .shortcut-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      font-size: 0.87rem;
+    }
+    .shortcut-box strong { color: var(--warning); display: block; margin-bottom: 2px; }
+
+    /* Mock & Sprint */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      margin: 12px auto;
+    }
+    .mock-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .timer-pill {
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 9px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .timer-pill.urgent { background: var(--danger-soft); color: var(--danger); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+    .mock-grid { display: grid; grid-template-columns: 1fr 290px; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .mock-grid { grid-template-columns: 1fr; } }
+    .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 14px 0 18px; }
+    .pal-btn {
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pal-btn.current { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .pal-btn.answered { background: var(--success); color: #fff; border-color: var(--success); }
+    .pal-btn.review { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .pal-btn.ans-review { background: linear-gradient(135deg, var(--success) 50%, var(--purple) 50%); color: #fff; border-color: var(--purple); }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.76rem; color: var(--text-muted); }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+
+    /* Formulas */
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .formula-card h3 { font-size: 1rem; margin: 8px 0 10px; }
+    .formula-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .formula-list li {
+      font-size: 0.86rem;
+      background: var(--surface-2);
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .formula-list code { font-family: var(--mono); font-weight: 700; color: var(--primary); }
+
+    /* Floating Scratchpad */
+    .fab-scratch {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 50;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+    }
+    .fab-scratch:hover { background: var(--primary-hover); }
+
+    .scratch-drawer {
+      position: fixed;
+      bottom: 80px;
+      right: 22px;
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      z-index: 55;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .scratch-drawer.open { display: flex; }
+    .scratch-header {
+      padding: 12px 15px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .scratch-tabs { display: flex; border-bottom: 1px solid var(--border); }
+    .scratch-tab {
+      flex: 1;
+      padding: 9px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-family: inherit;
+    }
+    .scratch-tab.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+    .scratch-body { padding: 14px; }
+    .scratch-textarea {
+      width: 100%;
+      height: 190px;
+      resize: vertical;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .calc-display {
+      width: 100%;
+      padding: 11px;
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-align: right;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .calc-btn {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .calc-btn:hover { border-color: var(--primary); }
+    .calc-btn.op { background: var(--primary-soft); color: var(--primary); }
+    .calc-btn.eq { background: var(--primary); color: #fff; grid-column: span 2; }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .modal-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    /* Auth Screen & Cloud Sync UI */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .auth-screen.hidden { display: none; }
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 430px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-tabs {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      margin: 18px 0;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .auth-tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    .form-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--primary); }
+    .auth-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .auth-error.show { display: block; }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--success-soft);
+      color: var(--success);
+      white-space: nowrap;
+    }
+    .sync-badge.syncing { background: var(--warning-soft); color: var(--warning); }
+    .sync-badge.guest { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+    .user-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mock-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+    .mock-history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+    }
+
+    @media (max-width: 700px) {
+      .navbar { padding: 10px 12px; }
+      .nav-links { order: 3; width: 100%; overflow-x: auto; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTHENTICATION SCREEN -->
+  <div class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+        <span class="brand-icon">PE</span>
+        <div>
+          <div style="font-weight:800; font-size:1.25rem; letter-spacing:-0.02em;">PrepEdge</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">Engineering Placement Prep • 480 Questions</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-signin" type="button">Sign In</button>
+        <button class="auth-tab" id="tab-signup" type="button">Create Account</button>
+      </div>
+
+      <div class="auth-error" id="auth-error"></div>
+
+      <form id="auth-form">
+        <div class="form-group" id="group-name" style="display:none;">
+          <label class="form-label" for="auth-name">Full Name</label>
+          <input class="form-input" id="auth-name" type="text" placeholder="e.g. Karthik Kumar" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="auth-email">Email Address</label>
+          <input class="form-input" id="auth-email" type="email" placeholder="student@college.edu" required autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="auth-password">Password</label>
+          <input class="form-input" id="auth-password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password" />
+        </div>
+        <button class="btn btn-primary" id="auth-submit-btn" type="submit" style="width:100%; margin-top:4px;">Sign In</button>
+      </form>
+
+      <div style="display:flex; align-items:center; gap:10px; margin:16px 0; color:var(--text-muted); font-size:0.78rem;">
+        <div style="flex:1; height:1px; background:var(--border);"></div>
+        <span>OR</span>
+        <div style="flex:1; height:1px; background:var(--border);"></div>
+      </div>
+
+      <button class="btn btn-outline" id="btn-guest-login" type="button" style="width:100%;">Continue as Guest</button>
+      <p style="font-size:0.76rem; color:var(--text-muted); text-align:center; margin-top:12px;">
+        Sign in with an account to permanently save your progress, bookmarks, mock history, and notes across devices.
+      </p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <button class="brand" id="brandBtn" type="button">
+      <span class="brand-icon">PE</span>
+      <span>PrepEdge</span>
+    </button>
+
+    <div class="nav-links" role="tablist">
+      <button class="nav-btn active" data-view="dashboard" type="button">Dashboard</button>
+      <button class="nav-btn" data-view="practice" type="button">Practice Hub</button>
+      <button class="nav-btn" data-view="mock" type="button">Mock &amp; Sprints</button>
+      <button class="nav-btn" data-view="formulas" type="button">Formula Vault</button>
+      <button class="nav-btn" data-view="leaderboard" type="button">Leaderboard &amp; DB</button>
+    </div>
+
+    <div class="nav-actions">
+      <span class="sync-badge guest" id="sync-badge">● Connecting...</span>
+      <span class="user-pill" id="user-pill"></span>
+      <button class="icon-btn" id="themeToggle" type="button">🌙 Dark</button>
+      <button class="icon-btn" id="btnAuthAction" type="button">Sign In</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero">
+        <div>
+          <div class="hero-pill">● 480 Verified Questions • 24 Topics × 20 Qs</div>
+          <h1 id="hero-welcome">Placement Readiness Dashboard</h1>
+          <p>Master Quantitative Aptitude, Logical Thinking, and Problem Solving with 20 verified questions in every topic, instant explanations, and pro shortcuts.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-white" id="heroStartMock" type="button">⏱️ 15-Min Mixed Mock</button>
+          <button class="btn btn-glass" id="heroOpenPractice" type="button">Open Practice Hub</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Questions Solved</div>
+          <div class="stat-value" id="stat-solved">0 / 480</div>
+          <div class="stat-hint" id="stat-bookmarked">0 bookmarked</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Overall Accuracy</div>
+          <div class="stat-value" id="stat-accuracy" style="color:var(--success)">0%</div>
+          <div class="stat-hint" id="stat-correct-detail">0 correct answers</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Daily Study Streak</div>
+          <div class="stat-value" id="stat-streak">1 Day</div>
+          <div class="stat-hint">Practice daily to grow</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Readiness Score</div>
+          <div class="stat-value" id="stat-readiness" style="color:var(--primary)">0 / 100</div>
+          <div class="stat-hint">Coverage + Accuracy</div>
+        </div>
+      </div>
+
+      <div class="dash-split">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <h2 style="font-size:1.08rem;">Track-wise Mastery</h2>
+            <button class="btn btn-outline btn-sm" id="btnResetStats" type="button">Reset Stats</button>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head"><span>Quantitative Aptitude</span><span id="prog-quant-label">0 / 240 (0%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="prog-quant" style="width:0%; background:var(--primary);"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head"><span>Logical Thinking</span><span id="prog-logic-label">0 / 120 (0%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="prog-logic" style="width:0%; background:var(--purple);"></div></div>
+          </div>
+          <div class="progress-row">
+            <div class="progress-head"><span>Problem Solving</span><span id="prog-ps-label">0 / 120 (0%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" id="prog-ps" style="width:0%; background:var(--success);"></div></div>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <h2 style="font-size:1.08rem; margin-bottom:10px;">Recent Mock &amp; Sprint History</h2>
+            <div id="last-mock-summary" style="color:var(--text-muted); font-size:0.9rem;">
+              No mock test taken yet. Benchmark your speed with a 15-question Mixed Mock or a 20-question Topic Sprint.
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="dashGoMock" type="button">Launch Simulator</button>
+            <button class="btn btn-outline btn-sm" id="dashGoFormulas" type="button">Revise Formulas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:16px;">
+          <div>
+            <h2 style="font-size:1.12rem;">Topic-Wise Explorer (24 Topics × 20 Qs)</h2>
+            <p style="font-size:0.84rem; color:var(--text-muted);">Click any topic pill to practice its 20 questions immediately.</p>
+          </div>
+        </div>
+        <div id="dashboard-topic-explorer"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRACTICE HUB ==================== -->
+    <section id="view-practice" class="view">
+      <div class="filter-bar">
+        <select id="filter-track" class="select">
+          <option value="All">All Tracks (480)</option>
+          <option value="Quantitative Aptitude">Quantitative Aptitude (240)</option>
+          <option value="Logical Thinking">Logical Thinking (120)</option>
+          <option value="Problem Solving">Problem Solving (120)</option>
+        </select>
+        <select id="filter-topic" class="select"></select>
+        <select id="filter-diff" class="select">
+          <option value="All">All Difficulties</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium">Medium</option>
+          <option value="Hard">Hard</option>
+        </select>
+        <input type="text" id="filter-search" class="input" style="flex:1; min-width:170px;" placeholder="Search questions or topics..." />
+        <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.84rem; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="filter-bookmark" /> Bookmarked Only
+        </label>
+        <span id="practice-count" style="margin-left:auto; font-size:0.84rem; font-weight:700; color:var(--text-muted);"></span>
+      </div>
+
+      <div id="practice-topic-pills" class="topic-pills-scroll"></div>
+
+      <div class="practice-layout">
+        <div class="q-list" id="practice-q-list"></div>
+        <div class="card" id="practice-q-card"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MOCK & SPRINTS ==================== -->
+    <section id="view-mock" class="view">
+      <!-- Mode Selector -->
+      <div id="mock-intro">
+        <div style="text-align:center; margin-bottom:22px;">
+          <h1 style="font-size:1.7rem; font-weight:800;">Timed Mock Test &amp; 20-Q Topic Sprints</h1>
+          <p style="color:var(--text-muted); font-size:0.93rem; margin-top:4px;">Choose a balanced campus placement mock or drill all 20 questions of a specific topic under a timer.</p>
+        </div>
+        <div class="mode-grid">
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+            <div>
+              <span class="badge badge-quant" style="margin-bottom:10px;">Campus Placement Round</span>
+              <h2 style="font-size:1.25rem; margin-bottom:8px;">Mixed Placement Mock</h2>
+              <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">
+                Draws 15 balanced questions across all 3 tracks (5 Quantitative Aptitude, 5 Logical Thinking, 5 Problem Solving) from the 480-question bank.
+              </p>
+              <div style="display:flex; gap:14px; font-size:0.85rem; font-weight:700;">
+                <span>📝 15 Questions</span>
+                <span>⏱️ 15 Minutes</span>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="btnStartMixedMock" type="button">Start 15-Min Mixed Mock</button>
+          </div>
+
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+            <div>
+              <span class="badge badge-ps" style="margin-bottom:10px;">Deep Topic Mastery</span>
+              <h2 style="font-size:1.25rem; margin-bottom:8px;">Topic-Specific 20-Q Sprint</h2>
+              <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:12px;">
+                Test your speed on all 20 questions of any single topic in 20 minutes.
+              </p>
+              <label for="sprint-topic-select" style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">Select Topic (20 Qs each):</label>
+              <select id="sprint-topic-select" class="select" style="width:100%;"></select>
+            </div>
+            <button class="btn btn-success" id="btnStartTopicSprint" type="button">Start 20-Min Topic Sprint</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Exam -->
+      <div id="mock-active" style="display:none;">
+        <div class="mock-topbar">
+          <div>
+            <strong id="mock-mode-title" style="font-size:1rem;">Placement Mock Test</strong>
+            <div id="mock-progress-text" style="font-size:0.82rem; color:var(--text-muted);">Question 1 of 15</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="timer-pill" id="mock-timer">15:00</div>
+            <button class="btn btn-danger btn-sm" id="btnSubmitMockTop" type="button">Submit Test</button>
+          </div>
+        </div>
+
+        <div class="mock-grid">
+          <div class="card" id="mock-question-area"></div>
+          <div class="card">
+            <h3 style="font-size:0.96rem;">Question Palette</h3>
+            <div class="palette-grid" id="mock-palette"></div>
+            <div class="legend">
+              <div class="legend-item"><span class="dot" style="background:var(--surface-2); border:1px solid var(--border);"></span> Not Visited</div>
+              <div class="legend-item"><span class="dot" style="background:var(--success);"></span> Answered</div>
+              <div class="legend-item"><span class="dot" style="background:var(--purple);"></span> Marked</div>
+              <div class="legend-item"><span class="dot" style="background:linear-gradient(135deg, var(--success) 50%, var(--purple) 50%);"></span> Ans + Marked</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Report -->
+      <div id="mock-report" style="display:none;"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: FORMULA VAULT ==================== -->
+    <section id="view-formulas" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
+        <div>
+          <h1 style="font-size:1.6rem; font-weight:800;">Formula &amp; Tricks Vault</h1>
+          <p style="color:var(--text-muted); font-size:0.92rem;">High-yield placement cheat sheets for rapid pre-test revision.</p>
+        </div>
+        <input type="text" id="formula-search" class="input" style="min-width:260px;" placeholder="Search cyclicity, divisibility, Big-O..." />
+      </div>
+      <div class="formula-grid" id="formula-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: LEADERBOARD & DATABASE MODELS ==================== -->
+    <section id="view-leaderboard" class="view">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:20px;">
+        <div>
+          <h1 style="font-size:1.6rem; font-weight:800;">Campus Leaderboard &amp; Database Status</h1>
+          <p style="color:var(--text-muted); font-size:0.92rem;">Permanent synced rankings and your active database collections.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" id="btnExportDB" type="button">⬇️ Export Backup (.json)</button>
+          <button class="btn btn-outline btn-sm" id="btnImportDB" type="button">⬆️ Import Backup</button>
+          <input type="file" id="importDBFile" accept=".json" style="display:none;" />
+        </div>
+      </div>
+
+      <div class="dash-split" style="margin-bottom:22px;">
+        <div class="card">
+          <h2 style="font-size:1.08rem; margin-bottom:12px;">Your Account &amp; Database Identity</h2>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:0.88rem;">
+            <div><strong style="color:var(--text-muted);">Display Name:</strong> <span id="db-profile-name">—</span></div>
+            <div><strong style="color:var(--text-muted);">Email:</strong> <span id="db-profile-email">—</span></div>
+            <div><strong style="color:var(--text-muted);">Account Type:</strong> <span id="db-profile-type">—</span></div>
+            <div style="word-break:break-all;"><strong style="color:var(--text-muted);">User ID:</strong> <code id="db-profile-uid" style="font-family:var(--mono); font-size:0.8rem; background:var(--surface-2); padding:2px 6px; border-radius:6px;">—</code></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.08rem; margin-bottom:12px;">Live Database Models (Collections)</h2>
+          <div id="db-models-summary" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.84rem;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <h2 style="font-size:1.1rem;">Live Placement Leaderboard</h2>
+          <span class="badge badge-ps" id="lb-count">0 Students</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.88rem; text-align:left;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border); color:var(--text-muted); font-size:0.78rem; text-transform:uppercase;">
+                <th style="padding:10px 8px;">Rank</th>
+                <th style="padding:10px 8px;">Student</th>
+                <th style="padding:10px 8px;">Solved</th>
+                <th style="padding:10px 8px;">Accuracy</th>
+                <th style="padding:10px 8px;">Streak</th>
+                <th style="padding:10px 8px;">Readiness</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING SCRATCHPAD & CALCULATOR -->
+  <button class="fab-scratch" id="fabScratch" type="button">🧮 Scratchpad</button>
+  <div class="scratch-drawer" id="scratch-drawer">
+    <div class="scratch-header">
+      <span>Rough Work &amp; Calculator</span>
+      <button class="btn btn-outline btn-sm" id="btnCloseScratch" style="padding:2px 8px;" type="button">✕</button>
+    </div>
+    <div class="scratch-tabs">
+      <button class="scratch-tab active" id="stab-notes" type="button">Notes</button>
+      <button class="scratch-tab" id="stab-calc" type="button">Calculator</button>
+    </div>
+    <div class="scratch-body" id="sbody-notes">
+      <textarea id="scratch-notes" class="scratch-textarea" placeholder="Jot down equations, remainders, or dry-run values..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+        <span style="font-size:0.76rem; color:var(--text-muted);">Auto-saved</span>
+        <button class="btn btn-outline btn-sm" id="btnClearNotes" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="scratch-body" id="sbody-calc" style="display:none;">
+      <input type="text" id="calc-display" class="calc-display" value="0" readonly />
+      <div class="calc-grid" id="calc-grid">
+        <button class="calc-btn op" data-val="C" type="button">C</button>
+        <button class="calc-btn op" data-val="DEL" type="button">⌫</button>
+        <button class="calc-btn op" data-val="%" type="button">%</button>
+        <button class="calc-btn op" data-val="/" type="button">÷</button>
+        <button class="calc-btn" data-val="7" type="button">7</button>
+        <button class="calc-btn" data-val="8" type="button">8</button>
+        <button class="calc-btn" data-val="9" type="button">9</button>
+        <button class="calc-btn op" data-val="*" type="button">×</button>
+        <button class="calc-btn" data-val="4" type="button">4</button>
+        <button class="calc-btn" data-val="5" type="button">5</button>
+        <button class="calc-btn" data-val="6" type="button">6</button>
+        <button class="calc-btn op" data-val="-" type="button">−</button>
+        <button class="calc-btn" data-val="1" type="button">1</button>
+        <button class="calc-btn" data-val="2" type="button">2</button>
+        <button class="calc-btn" data-val="3" type="button">3</button>
+        <button class="calc-btn op" data-val="+" type="button">+</button>
+        <button class="calc-btn" data-val="0" type="button">0</button>
+        <button class="calc-btn" data-val="." type="button">.</button>
+        <button class="calc-btn eq" data-val="=" type="button">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL (NEVER USES alert/confirm) -->
+  <div class="modal-backdrop" id="custom-modal">
+    <div class="modal-box">
+      <h3 id="modal-title">Confirm Action</h3>
+      <p id="modal-msg"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" id="modal-cancel" type="button">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="modal-confirm" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. HYBRID DATABASE ENGINE (CLOUD FIRESTORE + PERMANENT LOCAL DB)
+       Uses localStorage + IndexedDB mirror so downloaded file:// HTML files
+       permanently retain all accounts and progress across logouts & restarts!
+       ===================================================================== */
+    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+
+    // Cloud Firestore handles (loaded dynamically only when cloud config exists)
+    let fb = null;
+    let app = null, auth = null, db = null;
+    let dbMode = "indexeddb"; // "cloud" | "indexeddb"
+
+    // Permanent localStorage store (works reliably on file:// in Chrome/Edge/Firefox)
+    const LOCAL_LS_KEY = "PrepEdge_PermanentDB_v1";
+    const STORE_KEY_PATHS = {
+      accounts: "accountKey",
+      profiles: "uid",
+      attempts: "key",
+      bookmarks: "key",
+      mock_results: "id",
+      leaderboard: "userId",
+      session: "id"
+    };
+
+    function readLSDB() {
+      const empty = { accounts: {}, profiles: {}, attempts: {}, bookmarks: {}, mock_results: {}, leaderboard: {}, session: {}, _seq: 1 };
+      try {
+        const raw = window.localStorage.getItem(LOCAL_LS_KEY);
+        if (!raw) return empty;
+        const parsed = JSON.parse(raw);
+        return Object.assign(empty, parsed);
+      } catch (e) {
+        return empty;
+      }
+    }
+
+    function writeLSDB(data) {
+      try {
+        window.localStorage.setItem(LOCAL_LS_KEY, JSON.stringify(data));
+      } catch (e) {
+        console.warn("localStorage write failed:", e);
+      }
+    }
+
+    function runOnLocalStorage(storeName, fn) {
+      const data = readLSDB();
+      if (!data[storeName]) data[storeName] = {};
+      const table = data[storeName];
+      const keyPath = STORE_KEY_PATHS[storeName] || "id";
+      let result = undefined;
+      let mutated = false;
+
+      const fakeStore = {
+        get(key) {
+          result = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : undefined;
+          return { result };
+        },
+        getAll() {
+          result = Object.values(table);
+          return { result };
+        },
+        put(val) {
+          const copy = Object.assign({}, val);
+          let k = copy[keyPath];
+          if (k === undefined || k === null) {
+            k = "auto_" + (data._seq++);
+            copy[keyPath] = k;
+          }
+          table[k] = copy;
+          mutated = true;
+          result = k;
+          return { result };
+        },
+        add(val) {
+          const copy = Object.assign({}, val);
+          let k = copy[keyPath];
+          if (k === undefined || k === null) {
+            k = "auto_" + (data._seq++);
+            copy[keyPath] = k;
+          }
+          table[k] = copy;
+          mutated = true;
+          result = k;
+          return { result };
+        },
+        delete(key) {
+          if (Object.prototype.hasOwnProperty.call(table, key)) {
+            delete table[key];
+            mutated = true;
+          }
+          result = true;
+          return { result };
+        }
+      };
+
+      fn(fakeStore);
+      if (mutated) writeLSDB(data);
+      return result;
+    }
+
+    // Secondary IndexedDB mirror
+    let idbPromise = null;
+    function openLocalDB() {
+      if (idbPromise) return idbPromise;
+      idbPromise = new Promise((resolve) => {
+        try {
+          if (typeof indexedDB === "undefined") { resolve(null); return; }
+          const req = indexedDB.open("PrepEdgeDatabase_v1", 1);
+          req.onupgradeneeded = (e) => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains("accounts")) d.createObjectStore("accounts", { keyPath: "accountKey" });
+            if (!d.objectStoreNames.contains("profiles")) d.createObjectStore("profiles", { keyPath: "uid" });
+            if (!d.objectStoreNames.contains("attempts")) d.createObjectStore("attempts", { keyPath: "key" });
+            if (!d.objectStoreNames.contains("bookmarks")) d.createObjectStore("bookmarks", { keyPath: "key" });
+            if (!d.objectStoreNames.contains("mock_results")) d.createObjectStore("mock_results", { keyPath: "id", autoIncrement: true });
+            if (!d.objectStoreNames.contains("leaderboard")) d.createObjectStore("leaderboard", { keyPath: "userId" });
+            if (!d.objectStoreNames.contains("session")) d.createObjectStore("session", { keyPath: "id" });
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+      return idbPromise;
+    }
+
+    async function idbOp(storeName, mode, fn) {
+      // Always persist & read using localStorage first (100% reliable on file://)
+      const lsResult = runOnLocalStorage(storeName, fn);
+
+      // Mirror to IndexedDB safely if browser allows it
+      try {
+        const d = await openLocalDB();
+        if (d) {
+          const idbRes = await new Promise((resolve, reject) => {
+            const tx = d.transaction(storeName, mode);
+            const store = tx.objectStore(storeName);
+            const req = fn(store);
+            if (req && typeof req.onsuccess !== "undefined") {
+              req.onsuccess = () => resolve(req.result);
+              req.onerror = () => reject(req.error);
+            } else {
+              tx.oncomplete = () => resolve(true);
+              tx.onerror = () => reject(tx.error);
+            }
+          });
+          if (mode === "readonly") {
+            if (Array.isArray(lsResult)) {
+              return lsResult.length > 0 ? lsResult : (idbRes || []);
+            }
+            return lsResult !== undefined && lsResult !== null ? lsResult : idbRes;
+          }
+        }
+      } catch (e) {
+        // IndexedDB blocked on file:// — localStorage already succeeded
+      }
+      return lsResult;
+    }
+
+    // Active user & profile
+    let currentUser = null;
+    let activeProfile = null;
+    let notesDebounceTimer = null;
+    let unsubscribers = [];
+    let leaderboardRows = [];
+
+    function createDefaultState() {
+      return {
+        solved: {},
+        bookmarks: [],
+        streak: 1,
+        lastActiveDate: new Date().toDateString(),
+        mockHistory: [],
+        theme: "light",
+        notes: ""
+      };
+    }
+
+    let state = createDefaultState();
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "h_" + (h >>> 0).toString(16);
+    }
+
+    function emailToKey(email) {
+      return "acc_" + simpleHash(email.trim().toLowerCase());
+    }
+
+    function setSyncStatus(mode, text) {
+      const el = document.getElementById("sync-badge");
+      if (!el) return;
+      el.className = "sync-badge" + (mode === "syncing" ? " syncing" : mode === "guest" ? " guest" : "");
+      el.textContent = text;
+    }
+
+    function updateStreakInMemory() {
+      const today = new Date().toDateString();
+      if (state.lastActiveDate !== today) {
+        const prev = new Date(state.lastActiveDate);
+        const diffDays = Math.round((new Date(today) - prev) / 86400000);
+        state.streak = diffDays === 1 ? state.streak + 1 : 1;
+        state.lastActiveDate = today;
+      }
+    }
+
+    // Initialize Cloud DB if config is present; otherwise use built-in IndexedDB
+    async function initDatabaseEngine() {
+      await openLocalDB();
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        try {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          if (firebaseConfig && firebaseConfig.apiKey) {
+            const [appMod, authMod, fsMod] = await Promise.all([
+              import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+              import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+              import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+            ]);
+            fb = { ...appMod, ...authMod, ...fsMod };
+            app = fb.initializeApp(firebaseConfig);
+            auth = fb.getAuth(app);
+            db = fb.getFirestore(app);
+            dbMode = "cloud";
+            return;
+          }
+        } catch (e) {
+          console.warn("Cloud DB unavailable, using built-in IndexedDB:", e);
+        }
+      }
+      dbMode = "indexeddb";
+    }
+
+    // Authenticate FIRST (Cloud mode uses Custom Token -> Anonymous; Local mode uses active uid)
+    async function ensureAuthenticated() {
+      if (dbMode === "cloud" && auth && fb) {
+        if (currentUser) return currentUser;
+        try {
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            const cred = await fb.signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await fb.signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+          return currentUser;
+        } catch (err) {
+          console.warn("Cloud auth failed, switching to built-in IndexedDB:", err);
+          dbMode = "indexeddb";
+        }
+      }
+      return currentUser;
+    }
+
+    function stopRealtimeListeners() {
+      unsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+      unsubscribers = [];
+    }
+
+    async function loadLocalUserData(uid) {
+      state = createDefaultState();
+      const [prof, allAttempts, allBms, allMocks, allLb] = await Promise.all([
+        idbOp("profiles", "readonly", s => s.get(uid)),
+        idbOp("attempts", "readonly", s => s.getAll()),
+        idbOp("bookmarks", "readonly", s => s.getAll()),
+        idbOp("mock_results", "readonly", s => s.getAll()),
+        idbOp("leaderboard", "readonly", s => s.getAll())
+      ]);
+
+      if (prof) {
+        state.streak = typeof prof.streak === "number" ? prof.streak : 1;
+        state.lastActiveDate = prof.lastActiveDate || new Date().toDateString();
+        state.theme = prof.theme || "light";
+        state.notes = prof.notes || "";
+      }
+
+      const solvedMap = {};
+      (allAttempts || []).forEach(a => {
+        if (a.uid === uid) solvedMap[a.questionId] = { selected: a.selected, correct: !!a.correct };
+      });
+      state.solved = solvedMap;
+
+      state.bookmarks = (allBms || []).filter(b => b.uid === uid).map(b => b.questionId);
+
+      const userMocks = (allMocks || []).filter(m => m.uid === uid);
+      userMocks.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      state.mockHistory = userMocks;
+
+      const lb = (allLb || []).slice();
+      lb.sort((a, b) => (b.readinessScore || 0) - (a.readinessScore || 0) || (b.solvedCount || 0) - (a.solvedCount || 0));
+      leaderboardRows = lb;
+
+      applyTheme();
+      const notesEl = document.getElementById("scratch-notes");
+      if (notesEl) notesEl.value = state.notes;
+      setSyncStatus("saved", "● Local DB Ready");
+      renderDashboard();
+      renderPracticeHub();
+      renderLeaderboard();
+    }
+
+    // Real-time listeners for Cloud mode OR immediate load for IndexedDB mode
+    function startDataSync() {
+      stopRealtimeListeners();
+      if (!activeProfile) return;
+
+      if (dbMode === "indexeddb" || !db || !currentUser) {
+        loadLocalUserData(activeProfile.uid);
+        return;
+      }
+
+      const userId = currentUser.uid;
+      setSyncStatus("syncing", "● Syncing Cloud...");
+
+      const profileRef = fb.doc(db, "artifacts", appId, "users", userId, "profile", "info");
+      unsubscribers.push(fb.onSnapshot(profileRef, (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          state.streak = typeof d.streak === "number" ? d.streak : 1;
+          state.lastActiveDate = d.lastActiveDate || new Date().toDateString();
+          state.theme = d.theme || "light";
+          state.notes = d.notes || "";
+          applyTheme();
+          const notesEl = document.getElementById("scratch-notes");
+          if (notesEl && document.activeElement !== notesEl) notesEl.value = state.notes;
+          updateAuthUI();
+          renderDashboard();
+          renderLeaderboard();
+        }
+        setSyncStatus("saved", "● Cloud DB Synced");
+      }, (err) => console.error("Profile listener error:", err)));
+
+      const attemptsCol = fb.collection(db, "artifacts", appId, "users", userId, "attempts");
+      unsubscribers.push(fb.onSnapshot(attemptsCol, (snap) => {
+        const solvedMap = {};
+        snap.forEach(docSnap => {
+          const d = docSnap.data();
+          if (d && d.questionId !== undefined) solvedMap[d.questionId] = { selected: d.selected, correct: !!d.correct };
+        });
+        state.solved = solvedMap;
+        renderDashboard();
+        renderPracticeHub();
+        renderLeaderboard();
+      }, (err) => console.error("Attempts listener error:", err)));
+
+      const bookmarksCol = fb.collection(db, "artifacts", appId, "users", userId, "bookmarks");
+      unsubscribers.push(fb.onSnapshot(bookmarksCol, (snap) => {
+        const bms = [];
+        snap.forEach(docSnap => {
+          const d = docSnap.data();
+          if (d && d.questionId !== undefined) bms.push(d.questionId);
+        });
+        state.bookmarks = bms;
+        renderDashboard();
+        renderPracticeHub();
+        renderLeaderboard();
+      }, (err) => console.error("Bookmarks listener error:", err)));
+
+      const mocksCol = fb.collection(db, "artifacts", appId, "users", userId, "mock_results");
+      unsubscribers.push(fb.onSnapshot(mocksCol, (snap) => {
+        const rows = [];
+        snap.forEach(docSnap => rows.push(docSnap.data()));
+        rows.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        state.mockHistory = rows;
+        renderDashboard();
+        renderLeaderboard();
+      }, (err) => console.error("Mock results listener error:", err)));
+
+      const lbCol = fb.collection(db, "artifacts", appId, "public", "data", "leaderboard");
+      unsubscribers.push(fb.onSnapshot(lbCol, (snap) => {
+        const rows = [];
+        snap.forEach(docSnap => rows.push(docSnap.data()));
+        rows.sort((a, b) => (b.readinessScore || 0) - (a.readinessScore || 0) || (b.solvedCount || 0) - (a.solvedCount || 0));
+        leaderboardRows = rows;
+        renderLeaderboard();
+      }, (err) => console.error("Leaderboard listener error:", err)));
+    }
+
+    // ---- Unified Database Write Operations ----
+    async function dbSaveProfile(extra = {}) {
+      updateStreakInMemory();
+      if (!activeProfile) return;
+      const payload = {
+        uid: activeProfile.uid,
+        displayName: activeProfile.displayName,
+        email: activeProfile.email || "",
+        isGuest: !!activeProfile.isGuest,
+        accountKey: activeProfile.accountKey || "",
+        streak: state.streak,
+        lastActiveDate: state.lastActiveDate,
+        theme: state.theme,
+        notes: state.notes,
+        updatedAt: Date.now(),
+        ...extra
+      };
+      setSyncStatus("syncing", "● Saving...");
+      try {
+        if (dbMode === "cloud" && db && currentUser) {
+          const ref = fb.doc(db, "artifacts", appId, "users", currentUser.uid, "profile", "info");
+          await fb.setDoc(ref, payload, { merge: true });
+        } else {
+          await idbOp("profiles", "readwrite", s => s.put(payload));
+        }
+        await dbSyncLeaderboard();
+        setSyncStatus("saved", dbMode === "cloud" ? "● Cloud DB Synced" : "● Local DB Saved");
+      } catch (err) {
+        console.error("Save profile error:", err);
+      }
+    }
+
+    async function dbSaveAttempt(q, selectedIdx, isCorrect) {
+      updateStreakInMemory();
+      state.solved[q.id] = { selected: selectedIdx, correct: isCorrect };
+      if (!activeProfile) return;
+      const docData = {
+        key: `${activeProfile.uid}::q_${q.id}`,
+        uid: activeProfile.uid,
+        questionId: q.id,
+        track: q.track,
+        topic: q.topic,
+        selected: selectedIdx,
+        correct: isCorrect,
+        timestamp: Date.now()
+      };
+      setSyncStatus("syncing", "● Saving...");
+      try {
+        if (dbMode === "cloud" && db && currentUser) {
+          const ref = fb.doc(db, "artifacts", appId, "users", currentUser.uid, "attempts", "q_" + q.id);
+          await fb.setDoc(ref, docData);
+        } else {
+          await idbOp("attempts", "readwrite", s => s.put(docData));
+        }
+        await dbSyncLeaderboard();
+        setSyncStatus("saved", dbMode === "cloud" ? "● Cloud DB Synced" : "● Local DB Saved");
+      } catch (err) {
+        console.error("Save attempt error:", err);
+      }
+    }
+
+    async function dbDeleteAttempt(qId) {
+      delete state.solved[qId];
+      if (!activeProfile) return;
+      try {
+        if (dbMode === "cloud" && db && currentUser) {
+          await fb.deleteDoc(fb.doc(db, "artifacts", appId, "users", currentUser.uid, "attempts", "q_" + qId));
+        } else {
+          await idbOp("attempts", "readwrite", s => s.delete(`${activeProfile.uid}::q_${qId}`));
+        }
+        await dbSyncLeaderboard();
+      } catch (err) {
+        console.error("Delete attempt error:", err);
+      }
+    }
+
+    async function dbToggleBookmark(q) {
+      const pos = state.bookmarks.indexOf(q.id);
+      const adding = pos < 0;
+      if (adding) state.bookmarks.push(q.id);
+      else state.bookmarks.splice(pos, 1);
+      if (!activeProfile) return;
+
+      const docData = {
+        key: `${activeProfile.uid}::q_${q.id}`,
+        uid: activeProfile.uid,
+        questionId: q.id,
+        track: q.track,
+        topic: q.topic,
+        savedAt: Date.now()
+      };
+      try {
+        if (dbMode === "cloud" && db && currentUser) {
+          const ref = fb.doc(db, "artifacts", appId, "users", currentUser.uid, "bookmarks", "q_" + q.id);
+          if (adding) await fb.setDoc(ref, docData);
+          else await fb.deleteDoc(ref);
+        } else {
+          if (adding) await idbOp("bookmarks", "readwrite", s => s.put(docData));
+          else await idbOp("bookmarks", "readwrite", s => s.delete(docData.key));
+        }
+      } catch (err) {
+        console.error("Bookmark error:", err);
+      }
+    }
+
+    async function dbAddMockResult(record) {
+      updateStreakInMemory();
+      const entry = { ...record, uid: activeProfile ? activeProfile.uid : "guest_local" };
+      state.mockHistory = [entry, ...(state.mockHistory || [])];
+      if (!activeProfile) return;
+      try {
+        if (dbMode === "cloud" && db && currentUser) {
+          const colRef = fb.collection(db, "artifacts", appId, "users", currentUser.uid, "mock_results");
+          await fb.addDoc(colRef, entry);
+        } else {
+          await idbOp("mock_results", "readwrite", s => s.add(entry));
+        }
+        await dbSyncLeaderboard();
+      } catch (err) {
+        console.error("Save mock result error:", err);
+      }
+    }
+
+    async function dbSyncLeaderboard() {
+      if (!activeProfile) return;
+      const totalQ = QUESTIONS.length;
+      const solvedIds = Object.keys(state.solved);
+      const solvedCount = solvedIds.length;
+      const correctCount = solvedIds.filter(id => state.solved[id] && state.solved[id].correct).length;
+      const accuracy = solvedCount ? Math.round((correctCount / solvedCount) * 100) : 0;
+      const readinessScore = Math.round((solvedCount / totalQ) * 50 + (solvedCount ? (accuracy / 100) * 50 : 0));
+
+      const lbEntry = {
+        userId: activeProfile.uid,
+        displayName: activeProfile.displayName || "Guest Student",
+        solvedCount,
+        accuracy,
+        readinessScore,
+        streak: state.streak,
+        lastActive: new Date().toLocaleDateString(),
+        updatedAt: Date.now()
+      };
+
+      try {
+        if (dbMode === "cloud" && db && currentUser) {
+          const ref = fb.doc(db, "artifacts", appId, "public", "data", "leaderboard", currentUser.uid);
+          await fb.setDoc(ref, lbEntry, { merge: true });
+        } else {
+          await idbOp("leaderboard", "readwrite", s => s.put(lbEntry));
+          const allLb = await idbOp("leaderboard", "readonly", s => s.getAll());
+          leaderboardRows = (allLb || []).sort((a, b) => (b.readinessScore || 0) - (a.readinessScore || 0) || (b.solvedCount || 0) - (a.solvedCount || 0));
+          renderLeaderboard();
+        }
+      } catch (err) {
+        console.error("Leaderboard sync error:", err);
+      }
+    }
+
+    async function dbResetAllUserData() {
+      state.solved = {};
+      state.bookmarks = [];
+      state.mockHistory = [];
+      if (!activeProfile) return;
+      setSyncStatus("syncing", "● Clearing DB...");
+      try {
+        if (dbMode === "cloud" && db && currentUser) {
+          const userId = currentUser.uid;
+          for (const c of ["attempts", "bookmarks", "mock_results"]) {
+            const snap = await fb.getDocs(fb.collection(db, "artifacts", appId, "users", userId, c));
+            const deletes = [];
+            snap.forEach(d => deletes.push(fb.deleteDoc(d.ref)));
+            await Promise.all(deletes);
+          }
+        } else {
+          const uid = activeProfile.uid;
+          const [att, bms, mks] = await Promise.all([
+            idbOp("attempts", "readonly", s => s.getAll()),
+            idbOp("bookmarks", "readonly", s => s.getAll()),
+            idbOp("mock_results", "readonly", s => s.getAll())
+          ]);
+          for (const a of (att || [])) if (a.uid === uid) await idbOp("attempts", "readwrite", s => s.delete(a.key));
+          for (const b of (bms || [])) if (b.uid === uid) await idbOp("bookmarks", "readwrite", s => s.delete(b.key));
+          for (const m of (mks || [])) if (m.uid === uid) await idbOp("mock_results", "readwrite", s => s.delete(m.id));
+        }
+        await dbSyncLeaderboard();
+        setSyncStatus("saved", dbMode === "cloud" ? "● Cloud DB Synced" : "● Local DB Saved");
+      } catch (err) {
+        console.error("Reset DB error:", err);
+      }
+    }
+
+    function saveNotesDebounced() {
+      setSyncStatus("syncing", "● Saving notes...");
+      clearTimeout(notesDebounceTimer);
+      notesDebounceTimer = setTimeout(() => {
+        dbSaveProfile({ notes: state.notes });
+      }, 600);
+    }
+
+    function updateAuthUI() {
+      const screen = document.getElementById("auth-screen");
+      const userPill = document.getElementById("user-pill");
+      const authBtn = document.getElementById("btnAuthAction");
+      const heroTitle = document.getElementById("hero-welcome");
+
+      if (activeProfile) {
+        screen.classList.add("hidden");
+        const name = activeProfile.displayName || activeProfile.email || "Guest Student";
+        userPill.textContent = name;
+        authBtn.textContent = activeProfile.isGuest ? "Switch Account" : "Sign Out";
+        heroTitle.textContent = activeProfile.isGuest
+          ? "Placement Readiness Dashboard"
+          : `Welcome back, ${name.split(" ")[0]}!`;
+      } else {
+        screen.classList.remove("hidden");
+        userPill.textContent = "";
+        authBtn.textContent = "Sign In";
+        setSyncStatus("guest", "● Sign In");
+      }
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById("auth-error");
+      el.textContent = msg;
+      el.classList.toggle("show", !!msg);
+    }
+
+    /* =====================================================================
+       2. MATH & OPTION HELPERS
+       ===================================================================== */
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = b; b = a % b; a = t; }
+      return a;
+    }
+    function lcm(a, b) { return (a / gcd(a, b)) * b; }
+    function modPow(base, exp, mod) {
+      let res = 1;
+      base = ((base % mod) + mod) % mod;
+      while (exp > 0) {
+        if (exp % 2 === 1) res = (res * base) % mod;
+        base = (base * base) % mod;
+        exp = Math.floor(exp / 2);
+      }
+      return res;
+    }
+
+    function makeOpts(correct, distractors, seed) {
+      const cStr = String(correct);
+      const uniq = [];
+      for (let i = 0; i < distractors.length; i++) {
+        const s = String(distractors[i]);
+        if (s !== cStr && !uniq.includes(s)) uniq.push(s);
+        if (uniq.length === 3) break;
+      }
+      let step = 1;
+      while (uniq.length < 3) {
+        const cand = isNaN(Number(correct)) ? `${cStr} [${step}]` : String(Number(correct) + step);
+        if (cand !== cStr && !uniq.includes(cand)) uniq.push(cand);
+        step++;
+      }
+      const pos = Math.abs(seed) % 4;
+      const options = uniq.slice(0, 3);
+      options.splice(pos, 0, cStr);
+      return { options, answer: pos };
+    }
+
+    /* =====================================================================
+       3. DETERMINISTIC 480-QUESTION BANK (24 TOPICS × 20 QUESTIONS EACH)
+       ===================================================================== */
+    function buildQuestionBank() {
+      const bank = [];
+      let nextId = 1;
+
+      function pushQ(track, topic, difficulty, question, options, answer, explanation, shortcut, code) {
+        const item = { id: nextId++, track, topic, difficulty, question, options, answer, explanation, shortcut };
+        if (code) item.code = code;
+        bank.push(item);
+      }
+
+      function addTopic(track, topic, seeds, genFn) {
+        seeds.forEach(s => pushQ(track, topic, s.d || "Easy", s.q, s.o, s.a, s.e, s.s, s.code || null));
+        for (let i = seeds.length; i < 20; i++) {
+          const g = genFn(i - seeds.length, i);
+          pushQ(track, topic, g.d, g.q, g.o, g.a, g.e, g.s, g.code || null);
+        }
+      }
+
+      // ---------------- TRACK 1: QUANTITATIVE APTITUDE (12 × 20 = 240) ----------------
+      const Q = "Quantitative Aptitude";
+
+      // 1.1 Calculations
+      addTopic(Q, "1.1 Calculations", [
+        { d: "Easy", q: "Find the value of 11 × 22 × 33 × 44 × 66.", o: ["23191344", "23191352", "23191368", "23191376"], a: 0, e: "11⁵ × (1×2×3×4×6) = 161,051 × 144 = 23,191,344.", s: "Unit digit of 1×2×3×4×6 is 4. Only 23191344 ends in 4!" },
+        { d: "Medium", q: "Find the value of 1257 × 892 + 3467 × 5674 + 945.", o: ["20794947", "20793947", "20778947", "20793847"], a: 1, e: "1,121,244 + 19,671,758 + 945 = 20,793,947.", s: "Digital Sum (mod 9): (6×1) + (2×4) + 0 = 14 → 5. Digital sum of 20793947 is 5." },
+        { d: "Easy", q: "Find simple interest for Rs. 2,48,970 invested for 20 years at 17% p.a.", o: ["Rs. 6,85,498", "Rs. 9,87,298", "Rs. 7,45,498", "Rs. 8,46,498"], a: 3, e: "SI = (248970 × 17 × 20) / 100 = 24897 × 34 = Rs. 8,46,498.", s: "25,000 × 34 = 8,50,000; only Rs. 8,46,498 is close!" }
+      ], (k, idx) => {
+        if (k % 3 === 0) {
+          const p = 12000 + k * 1500, r = 6 + (k % 9), t = 3 + (k % 5);
+          const ans = (p * r * t) / 100;
+          const { options, answer } = makeOpts(`Rs. ${ans.toLocaleString()}`, [`Rs. ${(ans + 240).toLocaleString()}`, `Rs. ${(ans - 180).toLocaleString()}`, `Rs. ${(ans + 500).toLocaleString()}`], idx);
+          return { d: "Easy", q: `Find the Simple Interest on Rs. ${p.toLocaleString()} for ${t} years at ${r}% per annum.`, o: options, a: answer, e: `SI = (${p} × ${r} × ${t}) / 100 = Rs. ${ans.toLocaleString()}.`, s: `Multiply R × T = ${r * t}% first, then compute ${r * t}% of ${p}.` };
+        } else if (k % 3 === 1) {
+          const a = 104 + k * 7, b = 96 - (k % 5), ans = a * b;
+          const { options, answer } = makeOpts(ans, [ans + 10, ans - 10, ans + 100], idx);
+          return { d: "Medium", q: `Evaluate quickly: ${a} × ${b}.`, o: options, a: answer, e: `${a} × ${b} = ${ans}.`, s: `Write ${b} as (100 − ${100 - b}): ${a}×100 − ${a}×${100 - b} = ${ans}.` };
+        } else {
+          const a = 25 + k * 4, b = 12 + (k % 7), c = 350 + k * 15, ans = a * b + c;
+          const { options, answer } = makeOpts(ans, [ans + 12, ans - 12, ans + 24], idx);
+          return { d: "Easy", q: `Calculate the exact value of (${a} × ${b}) + ${c}.`, o: options, a: answer, e: `${a} × ${b} = ${a * b}; ${a * b} + ${c} = ${ans}.`, s: `Check the unit digit: (${a % 10}×${b % 10} + ${c % 10}) mod 10 = ${ans % 10}.` };
+        }
+      });
+
+      // 1.2 Unit Digit
+      addTopic(Q, "1.2 Unit Digit", [
+        { d: "Easy", q: "What is the unit digit of 11 + 12 + 13 + 14 + 15 + 16?", o: ["0", "1", "3", "5"], a: 1, e: "1+2+3+4+5+6 = 21 → unit digit is 1.", s: "Sum of first 6 natural numbers = 21 → ends in 1." },
+        { d: "Easy", q: "Find the unit digit of 11 × 22 × 33 × 44 × 55 × 66.", o: ["0", "2", "4", "6"], a: 0, e: "Contains 55 (multiple of 5) and 22 (even) → 5×2 = 10 → ends in 0.", s: "5 × any even number ALWAYS ends in 0." },
+        { d: "Easy", q: "What is the unit digit of 1¹ + 2² + 3³ + 4⁴ + 5⁵ + 6⁶?", o: ["5", "6", "8", "9"], a: 3, e: "Unit digits: 1 + 4 + 7 + 6 + 5 + 6 = 29 → 9.", s: "5^n → 5, 6^n → 6, 4^(even) → 6." },
+        { d: "Medium", q: "Find the unit digit of (37¹²³ + 21²¹ × 35⁴⁴ + 38²¹ × 19¹⁶)²³.", o: ["3", "4", "5", "6"], a: 3, e: "7³→3, 1×5→5, 8×1→8. Sum = 16 → 6²³ ends in 6.", s: "Any positive power of 6 always ends in 6." },
+        { d: "Medium", q: "What is the unit digit of 7³⁶ + 7³⁷ + 7³⁸ + 7³⁹?", o: ["1", "3", "0", "7"], a: 2, e: "7³⁶(1 + 7 + 49 + 343) = 7³⁶ × 400 → ends in 0.", s: "Sum of 4 consecutive powers of 2, 3, 7, or 8 ALWAYS ends in 0!" }
+      ], (k, idx) => {
+        const bases = [2, 3, 7, 8, 4, 9];
+        const b1 = 10 * (k + 2) + bases[k % 6], e1 = 23 + k * 7;
+        const b2 = 10 * (k + 3) + bases[(k + 2) % 6], e2 = 18 + k * 5;
+        const u1 = modPow(b1, e1, 10), u2 = modPow(b2, e2, 10);
+        const isAdd = k % 2 === 0;
+        const ans = isAdd ? (u1 + u2) % 10 : (u1 * u2) % 10;
+        const { options, answer } = makeOpts(ans, [(ans + 2) % 10, (ans + 4) % 10, (ans + 7) % 10], idx);
+        return { d: k % 3 === 0 ? "Easy" : "Medium", q: `Find the unit digit of ${b1}^${e1} ${isAdd ? "+" : "×"} ${b2}^${e2}.`, o: options, a: answer, e: `Unit digit of ${b1}^${e1} is ${u1}; unit digit of ${b2}^${e2} is ${u2}. (${u1} ${isAdd ? "+" : "×"} ${u2}) mod 10 = ${ans}.`, s: `Divide exponents by 4 to get cycle positions ${e1 % 4 || 4} and ${e2 % 4 || 4}.` };
+      });
+
+      // 1.3 Divisibility Test
+      addTopic(Q, "1.3 Divisibility Test", [
+        { d: "Easy", q: "Which least number should be subtracted from 9875332 to make it divisible by 32?", o: ["1", "2", "3", "4"], a: 3, e: "Last 5 digits 75332 ÷ 32 leaves remainder 4.", s: "Divisibility by 32 (= 2⁵) depends only on the last 5 digits." },
+        { d: "Easy", q: "Which least number should be added to 165487 to make it divisible by 11?", o: ["6", "7", "8", "9"], a: 2, e: "(7+4+6) − (8+5+1) = 3. Add 11 − 3 = 8.", s: "Alternating sum from right gives remainder mod 11." },
+        { d: "Medium", q: "Find the remainder when 777...7 (7 repeated 45 times) is divided by 9.", o: ["0", "1", "3", "7"], a: 0, e: "Digit sum = 7 × 45 (multiple of 9) → remainder 0.", s: "Any digit repeated a multiple of 9 times is divisible by 9." },
+        { d: "Medium", q: "Find the remainder when 666...6 (6 repeated 41 times) is divided by 11.", o: ["0", "5", "6", "10"], a: 2, e: "40 digits form 20 pairs of 66 (div by 11), leaving one 6.", s: "Repeated digit d (n times) mod 11: odd n → d; even n → 0." },
+        { d: "Medium", q: "If 101101A is perfectly divisible by 7, 11, and 13, what is A?", o: ["0", "2", "5", "7"], a: 0, e: "7×11×13 = 1001. 1011010 = 1010 × 1001 → A = 0.", s: "Any ABCABC number is divisible by 1001 = 7×11×13." },
+        { d: "Hard", q: "Find the smallest digit x that makes 25x08 divisible by 66.", o: ["3", "6", "7", "9"], a: 1, e: "66 = 2×3×11. For 11: (8+x+2)−(0+5) = x+5 ≡ 0 → x = 6.", s: "Split 66 into 2, 3, and 11; the rule of 11 fixes x = 6." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const base = 42315 + k * 317, div = [8, 9, 11, 12, 24][k % 5];
+          const rem = base % div, add = rem === 0 ? 0 : div - rem;
+          const { options, answer } = makeOpts(add, [(add + 1) % div, (add + 2) % div, (add + 3) % div], idx);
+          return { d: "Easy", q: `What least non-negative number should be added to ${base} to make it divisible by ${div}?`, o: options, a: answer, e: `${base} ÷ ${div} leaves remainder ${rem}. So add ${add}.`, s: `Find remainder r = ${base} mod ${div} = ${rem}, then answer is (${div} − r) mod ${div} = ${add}.` };
+        } else {
+          const d1 = 2 + (k % 5), d2 = 3 + (k % 4), d4 = 1 + (k % 6), d5 = 4 + (k % 5);
+          const sum = d1 + d2 + d4 + d5, x = (9 - (sum % 9)) % 9;
+          const { options, answer } = makeOpts(x, [(x + 2) % 9, (x + 4) % 9, (x + 6) % 9], idx);
+          return { d: "Medium", q: `Find the digit x (0–8) such that the 5-digit number ${d1}${d2}x${d4}${d5} is divisible by 9.`, o: options, a: answer, e: `Digit sum = ${sum} + x. Nearest multiple of 9 gives x = ${x}.`, s: "Cast out 9s from the known digits first." };
+        }
+      });
+
+      // 1.4 HCF & LCM
+      addTopic(Q, "1.4 HCF & LCM", [
+        { d: "Easy", q: "Find the HCF of 504, 1120, and 1624.", o: ["7", "8", "56", "112"], a: 2, e: "504=56×9, 1120=56×20, 1624=56×29 → HCF = 56.", s: "1624 − 1120 = 504! Find gcd(504, 1120) = 56." },
+        { d: "Easy", q: "Find the LCM of 45, 75, 120, and 150.", o: ["600", "1200", "1500", "1800"], a: 3, e: "2³ × 3² × 5² = 1800.", s: "LCM must be divisible by 9 (from 45); only 1800 qualifies!" },
+        { d: "Medium", q: "Least number which when divided by 7, 8, and 11 always leaves remainder 3?", o: ["613", "616", "619", "622"], a: 2, e: "LCM(7,8,11) + 3 = 616 + 3 = 619.", s: "Same remainder r → LCM(divisors) + r." },
+        { d: "Medium", q: "Least number divided by 9, 11, 13 leaving remainders 6, 8, 10?", o: ["1284", "1287", "1290", "1293"], a: 0, e: "Constant diff = 3. LCM(9,11,13) − 3 = 1287 − 3 = 1284.", s: "Constant diff k = (div − rem) → LCM − k." },
+        { d: "Easy", q: "LCM of two numbers is 448 and HCF is 8. If one number is 64, find the other.", o: ["56", "72", "96", "112"], a: 0, e: "(448 × 8) / 64 = 56.", s: "A × B = LCM × HCF." }
+      ], (k, idx) => {
+        if (k % 3 === 0) {
+          const h = 4 + (k % 8), a = h * (3 + (k % 4)), b = h * (5 + (k % 3)), L = lcm(a, b);
+          const { options, answer } = makeOpts(b, [b + h, b - h, b + 2 * h], idx);
+          return { d: "Easy", q: `The LCM of two numbers is ${L} and their HCF is ${gcd(a, b)}. If one number is ${a}, find the other number.`, o: options, a: answer, e: `Other = (${L} × ${gcd(a, b)}) / ${a} = ${b}.`, s: "Use A × B = LCM × HCF." };
+        } else if (k % 3 === 1) {
+          const a = 6 + (k % 5), b = 8 + (k % 4), c = 12, r = 2 + (k % 4);
+          const ans = lcm(lcm(a, b), c) + r;
+          const { options, answer } = makeOpts(ans, [ans - r, ans + r, ans - 2 * r], idx);
+          return { d: "Medium", q: `Find the least positive number which when divided by ${a}, ${b}, and ${c} leaves a remainder of ${r} in each case.`, o: options, a: answer, e: `LCM(${a}, ${b}, ${c}) = ${ans - r}. Adding ${r} gives ${ans}.`, s: "Same remainder r → LCM + r." };
+        } else {
+          const h = 6 + k, x = h * 3, y = h * 5, z = h * 7;
+          const { options, answer } = makeOpts(h, [h * 2, Math.max(1, h - 2), h + 3], idx);
+          return { d: "Easy", q: `What is the maximum number of equal teams that can be formed from ${x} juniors, ${y} seniors, and ${z} mentors?`, o: options, a: answer, e: `HCF(${x}, ${y}, ${z}) = ${h}.`, s: "'Maximum equal teams/packs' always means HCF." };
+        }
+      });
+
+      // 1.5 Factors & Trailing Zeros
+      addTopic(Q, "1.5 Factors & Trailing Zeros", [
+        { d: "Medium", q: "Smallest number to multiply 432,000 to make it a perfect cube?", o: ["2", "4", "9", "16"], a: 1, e: "432,000 = 2⁴ × 3³ × 10³ → needs 2² = 4.", s: "Ignore 1000 (=10³); 432 = 2⁴×3³ needs 2² = 4." },
+        { d: "Medium", q: "Smallest number to divide 13,608 to make it a perfect cube?", o: ["7", "56", "63", "81"], a: 2, e: "13,608 = 2³ × 3⁵ × 7 → divide by 3²×7 = 63.", s: "Divide out excess powers mod 3." },
+        { d: "Easy", q: "Least number by which 15,600 must be divided to get a perfect square?", o: ["13", "36", "39", "42"], a: 2, e: "15,600 = 100 × 4 × 39 → divide by 39.", s: "Strip off 100 and 4 immediately!" },
+        { d: "Easy", q: "Find the number of trailing zeros in 81! (81 factorial).", o: ["16", "18", "19", "20"], a: 2, e: "⌊81/5⌋ + ⌊81/25⌋ = 16 + 3 = 19.", s: "Trailing zeros in n! = ⌊n/5⌋ + ⌊n/25⌋ + ..." },
+        { d: "Medium", q: "Find the number of trailing zeros in 401! (401 factorial).", o: ["95", "97", "99", "100"], a: 2, e: "80 + 16 + 3 = 99.", s: "Keep dividing the quotient by 5 and sum." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const n = 30 + k * 17;
+          let z = 0, t = n;
+          while (t >= 5) { t = Math.floor(t / 5); z += t; }
+          const { options, answer } = makeOpts(z, [z - 1, z + 1, z + 2], idx);
+          return { d: "Easy", q: `Find the number of trailing zeros at the end of ${n}! (${n} factorial).`, o: options, a: answer, e: `Successive divisions by 5 give ${z} trailing zeros.`, s: "Divide by 5 repeatedly until 0 and add all quotients." };
+        } else {
+          const p1 = 2 + (k % 3), p2 = 1 + (k % 3), p3 = 1 + (k % 2);
+          const n = Math.pow(2, p1) * Math.pow(3, p2) * Math.pow(5, p3);
+          const factors = (p1 + 1) * (p2 + 1) * (p3 + 1);
+          const { options, answer } = makeOpts(factors, [factors + 2, factors - 2, factors + 4], idx);
+          return { d: "Medium", q: `Find the total number of positive factors of ${n}.`, o: options, a: answer, e: `${n} = 2^${p1} × 3^${p2} × 5^${p3}. Total factors = (${p1}+1)(${p2}+1)(${p3}+1) = ${factors}.`, s: "If N = p^a·q^b·r^c, total factors = (a+1)(b+1)(c+1)." };
+        }
+      });
+
+      // 1.6 Remainder Theorem
+      addTopic(Q, "1.6 Remainder Theorem", [
+        { d: "Easy", q: "A number divided by 5 leaves remainder 2. Remainder when its square is divided by 5?", o: ["1", "2", "3", "4"], a: 3, e: "2² mod 5 = 4.", s: "Apply the same operation directly to the remainder." },
+        { d: "Medium", q: "Find the remainder when (17 × 16 × 15 × 14) is divided by 13.", o: ["1", "2", "7", "11"], a: 3, e: "(4×3×2×1) mod 13 = 24 mod 13 = 11.", s: "Multiply small remainders instead of big numbers." },
+        { d: "Hard", q: "Find the remainder when 9⁹⁰ is divided by 19.", o: ["1", "9", "10", "18"], a: 0, e: "Fermat's Little Theorem: 9¹⁸ ≡ 1 (mod 19) → 9⁹⁰ ≡ 1.", s: "a^(p−1) ≡ 1 (mod p) for prime p." },
+        { d: "Hard", q: "Find the remainder when 63¹¹² is divided by 36.", o: ["1", "3", "9", "27"], a: 2, e: "Cancel 9: (7 × 63¹¹¹) mod 4 = 1. Multiply back by 9 → 9.", s: "Rem(kA / kB) = k × Rem(A / B)." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const d = [7, 9, 11, 13][k % 4], r1 = 2 + (k % (d - 2)), r2 = 3 + ((k + 1) % (d - 3));
+          const ans = (r1 * r2) % d;
+          const { options, answer } = makeOpts(ans, [(ans + 1) % d, (ans + 2) % d, (ans + 3) % d], idx);
+          return { d: "Easy", q: `Two numbers A and B leave remainders ${r1} and ${r2} when divided by ${d}. What is the remainder when (A × B) is divided by ${d}?`, o: options, a: answer, e: `(${r1} × ${r2}) mod ${d} = ${ans}.`, s: `Multiply remainders directly and take mod ${d}.` };
+        } else {
+          const d = 11 + (k % 3) * 2, a = d + 2 + (k % 3), b = d + 3 + (k % 4), ans = (a * b) % d;
+          const { options, answer } = makeOpts(ans, [(ans + 2) % d, (ans + 4) % d, (ans + 5) % d], idx);
+          return { d: "Medium", q: `Find the remainder when (${a} × ${b}) is divided by ${d}.`, o: options, a: answer, e: `(${a % d} × ${b % d}) mod ${d} = ${ans}.`, s: `Replace each factor with its small remainder mod ${d}.` };
+        }
+      });
+
+      // 1.7 Averages
+      addTopic(Q, "1.7 Averages", [
+        { d: "Easy", q: "Average age of 30 students and a teacher is 14 years. It drops by 0.5 when teacher is excluded. Teacher's age?", o: ["28 years", "29 years", "30 years", "31 years"], a: 1, e: "14 + 30(0.5) = 29 years.", s: "Excluded = Old Avg + (Remaining × drop)." },
+        { d: "Medium", q: "Average age of 5 family members in 2010 was 24. A baby was born in 2013. Average of all 6 in 2019?", o: ["27.5 years", "28 years", "28.5 years", "29 years"], a: 2, e: "(5×33 + 6)/6 = 171/6 = 28.5 years.", s: "Shift old average by +9 years (24→33), then blend with the 6-yr-old." },
+        { d: "Easy", q: "Average mark of 20 students drops by 4 when a topper (90) is replaced. New student's mark?", o: ["10", "14", "18", "20"], a: 0, e: "90 − (20 × 4) = 10.", s: "New = Old − (n × drop)." },
+        { d: "Easy", q: "What is the average of all 3-digit numbers (100 to 999)?", o: ["500", "549.5", "550", "550.5"], a: 1, e: "(100 + 999) / 2 = 549.5.", s: "AP Average = (First + Last) / 2." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const n = 10 + k, avg = 30 + k * 2, inc = 2, ans = avg + (n + 1) * inc;
+          const { options, answer } = makeOpts(ans, [ans - 2, ans + 2, ans + 4], idx);
+          return { d: "Easy", q: `The average weight of ${n} students is ${avg} kg. When a new student joins, the average increases by ${inc} kg. Find the weight of the new student.`, o: options, a: answer, e: `New weight = ${avg} + (${n + 1} × ${inc}) = ${ans} kg.`, s: "New member = Old Avg + (New count × increase)." };
+        } else {
+          const first = 5 + k * 3, step = 4, count = 11 + (k % 5) * 2;
+          const last = first + (count - 1) * step, ans = (first + last) / 2;
+          const { options, answer } = makeOpts(ans, [ans + 2, ans - 2, ans + 4], idx);
+          return { d: "Easy", q: `Find the average of the arithmetic progression: ${first}, ${first + step}, ${first + 2 * step}, ..., ${last}.`, o: options, a: answer, e: `(${first} + ${last}) / 2 = ${ans}.`, s: "Use (First + Last) / 2 for evenly spaced numbers." };
+        }
+      });
+
+      // 1.8 Percentages & Applications
+      addTopic(Q, "1.8 Percentages & Applications", [
+        { d: "Easy", q: "Balu spends 40% on food, 20% on fun, 5% on clothes, 12.5% on education, and saves Rs. 11,250. Monthly income?", o: ["Rs. 40,000", "Rs. 45,000", "Rs. 50,000", "Rs. 60,000"], a: 2, e: "Savings = 22.5% = 11,250 → Income = Rs. 50,000.", s: "22.5 × 5 = 112.5 → Rs. 50,000!" },
+        { d: "Easy", q: "A deposit grows 10% in yr 1, 20% in yr 2, and 50% in yr 3. Overall % growth?", o: ["70%", "80%", "98%", "100%"], a: 2, e: "1.1 × 1.2 × 1.5 = 1.98 → 98%.", s: "Multiply growth factors directly." },
+        { d: "Medium", q: "Winner gets 58% of valid votes and wins by 960 votes. Total valid votes?", o: ["6,000", "7,000", "8,000", "9,000"], a: 0, e: "Margin = 16% = 960 → Total = 6,000.", s: "Margin = 2×Winner% − 100% = 16%." },
+        { d: "Medium", q: "Side of a square is reduced by 15%. Percentage decrease in area?", o: ["15%", "27.75%", "30%", "32.25%"], a: 1, e: "−15 − 15 + 2.25 = −27.75%.", s: "0.85² = 0.7225 → 27.75% decrease." },
+        { d: "Medium", q: "Petrol price rose by 40%. By what % must consumption drop to keep spend unchanged?", o: ["40%", "33.33%", "28.57%", "25%"], a: 2, e: "(40/140)×100 = 28.57%.", s: "Price up a/b → usage down a/(a+b)." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const a = 10 + (k % 5) * 5, b = 10 + ((k + 2) % 4) * 5;
+          const net = a + b + (a * b) / 100;
+          const { options, answer } = makeOpts(`${net}%`, [`${a + b}%`, `${net + 2}%`, `${net - 2}%`], idx);
+          return { d: "Easy", q: `The length and breadth of a rectangle are increased by ${a}% and ${b}% respectively. Find the net percentage increase in area.`, o: options, a: answer, e: `Net % = ${a} + ${b} + (${a}×${b})/100 = ${net}%.`, s: "Use a + b + (ab/100) for successive % changes." };
+        } else {
+          const passPct = 35 + (k % 3) * 5, maxM = 400 + k * 50, short = 20 + (k % 4) * 10;
+          const scored = (maxM * passPct) / 100 - short;
+          const { options, answer } = makeOpts(maxM, [maxM + 50, maxM - 50, maxM + 100], idx);
+          return { d: "Easy", q: `A student scores ${scored} marks and falls short of the ${passPct}% passing mark by ${short} marks. Find the maximum marks.`, o: options, a: answer, e: `Passing marks = ${scored} + ${short} = ${scored + short} = ${passPct}% of Max → Max = ${maxM}.`, s: "Pass Marks = Scored + Shortfall." };
+        }
+      });
+
+      // 1.9 BODMAS & Simplification
+      addTopic(Q, "1.9 BODMAS & Simplification", [
+        { d: "Easy", q: "Find the value of 102² − 98².", o: ["400", "600", "800", "1000"], a: 2, e: "(102+98)(102−98) = 200 × 4 = 800.", s: "Use a² − b² = (a + b)(a − b)." },
+        { d: "Easy", q: "Evaluate 78² − 22² without squaring individually.", o: ["5,200", "5,400", "5,600", "5,800"], a: 2, e: "(78+22)(78−22) = 100 × 56 = 5,600.", s: "a + b = 100 makes it instant!" },
+        { d: "Easy", q: "If x + y = 25 and xy = 144, find x² + y².", o: ["337", "360", "481", "625"], a: 0, e: "25² − 2(144) = 625 − 288 = 337.", s: "x² + y² = (x + y)² − 2xy." },
+        { d: "Medium", q: "A student calculates 5/12 of a number instead of 2/9, exceeding the true answer by 77. Find the number.", o: ["324", "396", "432", "504"], a: 1, e: "(5/12 − 2/9)x = (7/36)x = 77 → x = 396.", s: "LCM(12,9)=36 → 7 parts = 77 → 36 parts = 396." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const mid = 50 + k * 5, d = 2 + (k % 4), a = mid + d, b = mid - d, ans = (a + b) * (a - b);
+          const { options, answer } = makeOpts(ans, [ans + 100, ans - 100, ans + 200], idx);
+          return { d: "Easy", q: `Without computing individual squares, evaluate ${a}² − ${b}².`, o: options, a: answer, e: `(${a} + ${b})(${a} − ${b}) = ${a + b} × ${a - b} = ${ans}.`, s: "Apply a² − b² = (a + b)(a − b)." };
+        } else {
+          const b = 3 + (k % 5), a = b * (6 + k), c = 2 + (k % 4), d = 5 + k, ans = (a / b) * c + d;
+          const { options, answer } = makeOpts(ans, [ans + 4, ans - 2, ans + 6], idx);
+          return { d: "Easy", q: `Simplify using BODMAS: ${a} ÷ ${b} × ${c} + ${d}.`, o: options, a: answer, e: `(${a} ÷ ${b}) × ${c} + ${d} = ${a / b} × ${c} + ${d} = ${ans}.`, s: "Division and Multiplication are evaluated left-to-right." };
+        }
+      });
+
+      // 1.10 Square & Cube Roots
+      addTopic(Q, "1.10 Square & Cube Roots", [
+        { d: "Easy", q: "Find the square root of 1764.", o: ["38", "40", "42", "44"], a: 2, e: "42² = 1764.", s: "Just above 40² (1600) and ends in 4 → 42." },
+        { d: "Easy", q: "Find the cube root of 3375.", o: ["12", "15", "18", "25"], a: 1, e: "15³ = 3375.", s: "Ends in 5 and between 10³ and 20³ → 15." },
+        { d: "Easy", q: "A square plot has an area of 3136 m². Find its perimeter.", o: ["196 m", "216 m", "224 m", "256 m"], a: 2, e: "Side = √3136 = 56 m → Perimeter = 4 × 56 = 224 m.", s: "55² = 3025 → side is 56." },
+        { d: "Easy", q: "Find the square root of 0.0081.", o: ["0.009", "0.09", "0.9", "0.0009"], a: 1, e: "4 decimal places halve to 2 decimal places: 0.09.", s: "Square root halves decimal places." },
+        { d: "Easy", q: "Find the cube root of 0.000729.", o: ["0.009", "0.09", "0.9", "0.0009"], a: 1, e: "6 decimal places divide by 3 to 2 places: 0.09.", s: "Cube root divides decimal places by 3." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const n = 22 + k * 3, sq = n * n;
+          const { options, answer } = makeOpts(n, [n - 2, n + 2, n + 4], idx);
+          return { d: "Easy", q: `Find the square root of ${sq}.`, o: options, a: answer, e: `${n} × ${n} = ${sq}, so √${sq} = ${n}.`, s: `Match unit digit (${sq % 10}) and bracket between tens squares.` };
+        } else {
+          const n = 7 + k, cb = n * n * n;
+          const { options, answer } = makeOpts(n, [n - 1, n + 1, n + 2], idx);
+          return { d: "Easy", q: `Find the cube root of ${cb.toLocaleString()}.`, o: options, a: answer, e: `${n}³ = ${cb.toLocaleString()}.`, s: "Drop the last 3 digits for the tens digit; unit digit maps uniquely." };
+        }
+      });
+
+      // 1.11 Time, Work & Pipes
+      addTopic(Q, "1.11 Time, Work & Pipes", [
+        { d: "Easy", q: "A completes a project in 12 days and B in 18 days. They work together for 4 days, then A leaves. More days for B?", o: ["6 days", "8 days", "10 days", "12 days"], a: 1, e: "LCM=36. A=3, B=2. 4 days=20. Remaining 16/2 = 8 days.", s: "Always use the LCM method." },
+        { d: "Medium", q: "Pipe A fills a tank in 6 hrs; Pipe B empties it in 10 hrs. Together, time to fill?", o: ["12 hrs", "15 hrs", "16 hrs", "18 hrs"], a: 1, e: "(6×10)/(10−6) = 15 hrs.", s: "Inlet a + Outlet b → ab / (b − a)." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const mult = 1 + (k % 5), a = 6 * mult, b = 12 * mult, ans = (a * b) / (a + b);
+          const { options, answer } = makeOpts(`${ans} days`, [`${ans + 2} days`, `${ans - 1} days`, `${ans + 4} days`], idx);
+          return { d: "Easy", q: `A can finish a task in ${a} days and B in ${b} days. In how many days can they finish it working together?`, o: options, a: answer, e: `Together = (${a} × ${b}) / (${a} + ${b}) = ${ans} days.`, s: "Together = (a × b) / (a + b)." };
+        } else {
+          const mult = 1 + (k % 4), a = 4 * mult, b = 8 * mult, ans = (a * b) / (b - a);
+          const { options, answer } = makeOpts(`${ans} hrs`, [`${ans + 2} hrs`, `${ans - 2} hrs`, `${ans + 4} hrs`], idx);
+          return { d: "Medium", q: `Pipe A fills a cistern in ${a} hours while Pipe B empties it in ${b} hours. If both are opened together, how long to fill the cistern?`, o: options, a: answer, e: `Net time = (${a} × ${b}) / (${b} − ${a}) = ${ans} hours.`, s: "Inlet a + Outlet b → (a × b) / (b − a)." };
+        }
+      });
+
+      // 1.12 Speed, Distance & Probability
+      addTopic(Q, "1.12 Speed, Distance & Probability", [
+        { d: "Medium", q: "A 180 m train runs at 72 km/h. Time to cross a 220 m platform?", o: ["15 s", "18 s", "20 s", "24 s"], a: 2, e: "72 km/h = 20 m/s. 400 / 20 = 20 s.", s: "18 km/h = 5 m/s → 72 km/h = 20 m/s." },
+        { d: "Medium", q: "Two unbiased dice are thrown. Probability of getting a prime sum?", o: ["5/12", "7/18", "1/2", "13/36"], a: 0, e: "15 favorable outcomes out of 36 → 5/12.", s: "Count for sum S is (S−1) for S≤7 and (13−S) for S>7." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const spKmh = 36 + (k % 5) * 18, spMs = (spKmh * 5) / 18;
+          const L1 = 120 + k * 10, t = 12 + (k % 8), L2 = t * spMs - L1;
+          const { options, answer } = makeOpts(`${t} s`, [`${t + 2} s`, `${t - 2} s`, `${t + 4} s`], idx);
+          return { d: "Medium", q: `A train ${L1} m long runs at ${spKmh} km/h. How many seconds will it take to cross a ${L2} m platform?`, o: options, a: answer, e: `Speed = ${spMs} m/s. Total distance = ${L1 + L2} m. Time = ${t} s.`, s: "Multiply km/h by 5/18 to get m/s." };
+        } else {
+          const r = 3 + (k % 5), b = 4 + (k % 4), tot = r + b, g = gcd(r, tot);
+          const ans = `${r / g}/${tot / g}`;
+          const { options, answer } = makeOpts(ans, [`${b / gcd(b, tot)}/${tot / gcd(b, tot)}`, `1/${tot}`, `${r}/${tot + 1}`], idx);
+          return { d: "Easy", q: `A bag contains ${r} red and ${b} blue balls. One ball is drawn at random. What is the probability it is red?`, o: options, a: answer, e: `P(Red) = ${r} / (${r} + ${b}) = ${ans}.`, s: "Probability = Favorable / Total outcomes." };
+        }
+      });
+
+      // ---------------- TRACK 2: LOGICAL THINKING (6 × 20 = 120) ----------------
+      const L = "Logical Thinking";
+
+      // 2.1 Coding & Decoding
+      addTopic(L, "2.1 Coding & Decoding", [
+        { d: "Easy", q: "If 'CALCULATE' = '657637521' and 'BRIDE' = '48901', how is 'LUBRICATE' coded?", o: ["734986521", "734976521", "734869521", "734896521"], a: 3, e: "L=7,U=3,B=4,R=8,I=9,C=6,A=5,T=2,E=1 → 734896521.", s: "Check R=8, I=9 (4th & 5th digits)." },
+        { d: "Easy", q: "If 'TWELVE' = '865435' and 'TEN' = '857', code for 'ELEVEN'?", o: ["545657", "545356", "545357", "545653"], a: 2, e: "E=5, L=4, V=3, N=7 → 545357.", s: "E=5 repeats 3 times and N=7 is last." },
+        { d: "Medium", q: "If 'CHAIR' is coded as 'DJDMW', how is 'LAMP' coded?", o: ["MBNQ", "MCNT", "MCPT", "MBPT"], a: 2, e: "Shift +1, +2, +3, +4 → MCPT.", s: "Check +1, +2, +3 on the first three letters." },
+        { d: "Easy", q: "If A @ B = A + B and A # B = A × B, find 12 @ 5 # 2.", o: ["22", "24", "34", "17"], a: 0, e: "12 + 5 × 2 = 22 (BODMAS).", s: "Always apply BODMAS after substituting symbols!" },
+        { d: "Easy", q: "If 'POCKET' = 'OPKCTE', how is 'SWATCH' coded?", o: ["WSATHC", "WSTACH", "WSTAHC", "WSHCAT"], a: 2, e: "Swap adjacent pairs: SW→WS, AT→TA, CH→HC → WSTAHC.", s: "Flip every 2-letter chunk." },
+        { d: "Medium", q: "If 'COLOUR' = 'BPKPTS', how is 'ORANGE' coded?", o: ["NSZFFO", "NSZFOF", "NSZOFF", "NSFZFO"], a: 2, e: "Alternating −1, +1 → NSZOFF.", s: "Last two letters give 'FF'." }
+      ], (k, idx) => {
+        const words = ["CODE", "DATA", "JAVA", "NODE", "BYTE", "CHIP", "GATE", "HEAP", "LINK", "LOOP", "MATH", "PORT", "SORT", "TREE"];
+        const w = words[k % words.length], shift = 1 + (k % 4);
+        const enc = s => s.split("").map(ch => String.fromCharCode(((ch.charCodeAt(0) - 65 + shift) % 26) + 65)).join("");
+        const ans = enc(w), sample = "TEST", sampleEnc = enc(sample);
+        const { options, answer } = makeOpts(ans, [ans.slice(0, 3) + "Z", ans.slice(0, 2) + "XY", "A" + ans.slice(1)], idx);
+        return { d: "Easy", q: `In a certain code language, '${sample}' is written as '${sampleEnc}'. How will '${w}' be written in that code?`, o: options, a: answer, e: `Each letter is shifted forward by +${shift}: ${w} → ${ans}.`, s: `Check the first letter shift: T → ${sampleEnc[0]} (+${shift}).` };
+      });
+
+      // 2.2 Number Series
+      addTopic(L, "2.2 Number Series", [
+        { d: "Easy", q: "Find the missing number: 45, 46, 91, 137, ?, 365", o: ["214", "224", "228", "232"], a: 2, e: "91 + 137 = 228 (Fibonacci sum).", s: "Test term(n) = term(n−1) + term(n−2)." },
+        { d: "Easy", q: "Find the missing number: 143, 195, 255, 323, ?", o: ["361", "399", "401", "441"], a: 1, e: "12²−1, 14²−1, 16²−1, 18²−1 → 20²−1 = 399.", s: "Numbers 1 below perfect squares scream n² − 1." },
+        { d: "Medium", q: "Find the missing number: 0, 4, 18, 48, ?", o: ["80", "90", "96", "100"], a: 3, e: "n³ − n²: 5³ − 5² = 100.", s: "Memorize 0, 4, 18, 48, 100 = n²(n − 1)." },
+        { d: "Easy", q: "Find the missing number: 2, 6, 15, 31, 56, 92, ?", o: ["131", "139", "141", "146"], a: 2, e: "Differences are +2², +3², +4², +5², +6² → +49 → 141.", s: "Write the first difference row!" },
+        { d: "Easy", q: "Find the missing number: 1, 4, 13, 40, 121, ?", o: ["362", "364", "365", "366"], a: 1, e: "121 × 3 + 1 = 364.", s: "Ratio ~3× each step → 3n + 1." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const start = 3 + k, mult = 2, add = 1 + (k % 4);
+          const seq = [start];
+          for (let i = 0; i < 4; i++) seq.push(seq[seq.length - 1] * mult + add);
+          const ans = seq[seq.length - 1] * mult + add;
+          const { options, answer } = makeOpts(ans, [ans - 2, ans + 2, ans + 4], idx);
+          return { d: "Easy", q: `Find the next term in the series: ${seq.join(", ")}, ?`, o: options, a: answer, e: `Each term is (previous × ${mult}) + ${add}. Next = ${ans}.`, s: "Check ×2 ± k when terms roughly double." };
+        } else {
+          const base = 2 + k;
+          const seq = [0, 1, 2, 3, 4].map(i => (base + i) * (base + i) + 2);
+          const ans = (base + 5) * (base + 5) + 2;
+          const { options, answer } = makeOpts(ans, [ans - 2, ans + 2, ans + 5], idx);
+          return { d: "Medium", q: `Find the missing number: ${seq.join(", ")}, ?`, o: options, a: answer, e: `Pattern is n² + 2 starting at n = ${base}. Next = ${ans}.`, s: "Compare terms to nearby perfect squares." };
+        }
+      });
+
+      // 2.3 Letter Series
+      addTopic(L, "2.3 Letter Series", [
+        { d: "Easy", q: "Find the missing term: AZ, BY, CX, DW, ?", o: ["EU", "EV", "FU", "EW"], a: 1, e: "Opposite pairs summing to 27: E-V.", s: "Opposite letter positions sum to 27." },
+        { d: "Medium", q: "Find the missing term: A, D, I, P, Y, ?", o: ["J", "K", "L", "M"], a: 0, e: "Squares: 1, 4, 9, 16, 25 → 36 − 26 = 10 (J).", s: "Convert letters to numbers 1–26." },
+        { d: "Easy", q: "Find the missing term: Z, W, S, N, H, ?", o: ["A", "B", "C", "D"], a: 0, e: "26, 23, 19, 14, 8 → 8 − 7 = 1 (A).", s: "Number backward from Z=26." },
+        { d: "Easy", q: "Find the missing term: ACE, BDF, CEG, DFH, ?", o: ["EGI", "EFH", "FGI", "EHI"], a: 0, e: "Each position advances by +1 → EGI.", s: "Track the 1st letter alone: A, B, C, D → E." }
+      ], (k, idx) => {
+        const ch = n => String.fromCharCode(65 + ((n % 26) + 26) % 26);
+        const start = k % 10, step = 2 + (k % 4);
+        const seq = [0, 1, 2, 3, 4].map(i => ch(start + i * step));
+        const ans = ch(start + 5 * step);
+        const { options, answer } = makeOpts(ans, [ch(start + 5 * step + 1), ch(start + 5 * step - 1), ch(start + 5 * step + 2)], idx);
+        return { d: "Easy", q: `Find the next letter in the series: ${seq.join(", ")}, ?`, o: options, a: answer, e: `Each letter advances by +${step} positions → ${ans}.`, s: `Constant step +${step} (wrap around Z→A).` };
+      });
+
+      // 2.4 Odd Man Out & Analogy
+      addTopic(L, "2.4 Odd Man Out & Analogy", [
+        { d: "Medium", q: "Find the odd man out: 1016, 928, 852, 788, 732", o: ["1016", "928", "852", "732"], a: 3, e: "Diffs −88, −76, −64 → next should be −52 (736), not 732.", s: "Check second-order differences." },
+        { d: "Medium", q: "Find the odd letter out: A, B, C, E, H, M, T", o: ["C", "H", "M", "T"], a: 3, e: "Fibonacci positions 1,2,3,5,8,13 → next is 21 (U), not 20 (T).", s: "Fibonacci: 1, 2, 3, 5, 8, 13, 21." },
+        { d: "Easy", q: "Complete the analogy: 7 : 56 :: 9 : ?", o: ["72", "81", "90", "99"], a: 2, e: "n : n(n+1) → 9 × 10 = 90.", s: "Spot n(n + 1)." },
+        { d: "Easy", q: "Complete the analogy: 8 : 520 :: 6 : ?", o: ["216", "222", "224", "230"], a: 1, e: "n : n³ + n → 6³ + 6 = 222.", s: "Know cubes up to 12³." },
+        { d: "Easy", q: "Complete the analogy: 125 : 216 :: 343 : ?", o: ["441", "512", "625", "729"], a: 1, e: "5³:6³ :: 7³:8³ → 512.", s: "Consecutive cubes." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const a = 4 + k, b = a + 3, ans = b * b + b;
+          const { options, answer } = makeOpts(ans, [b * b, ans + 2, ans - 2], idx);
+          return { d: "Easy", q: `Complete the analogy: ${a} : ${a * a + a} :: ${b} : ?`, o: options, a: answer, e: `Rule is n : n² + n. For ${b}: ${b}² + ${b} = ${ans}.`, s: "Test n² ± n and n³ ± n first." };
+        } else {
+          const b = 3 + (k % 8);
+          const s1 = b * b, s2 = (b + 1) * (b + 1), s3 = (b + 2) * (b + 2), odd = (b + 3) * (b + 3) + 2;
+          const { options, answer } = makeOpts(odd, [s1, s2, s3], idx);
+          return { d: "Easy", q: `Find the odd number out: ${options.join(", ")}.`, o: options, a: answer, e: `${s1}, ${s2}, ${s3} are perfect squares, whereas ${odd} is not.`, s: "Check perfect squares/cubes first in Odd Man Out." };
+        }
+      });
+
+      // 2.5 Data Sufficiency & Syllogisms
+      addTopic(L, "2.5 Data Sufficiency & Syllogisms", [
+        { d: "Medium", q: "Is Sanchika's average > 80 across 5 subjects?\nI: Avg in 2 subjects is 67.\nII: Avg in 3 subjects is 95.", o: ["I alone", "II alone", "Both I and II together", "Neither"], a: 2, e: "(2×67 + 3×95)/5 = 83.8 > 80. Both needed.", s: "Need all 5 subjects (2 + 3 = 5)." },
+        { d: "Hard", q: "Is integer x even?\nI: x² is divisible by 4.\nII: x + 3 is odd.", o: ["I alone", "II alone", "Either I alone or II alone", "Both together"], a: 2, e: "Each statement independently forces x to be even.", s: "Always test I and II independently first." },
+        { d: "Medium", q: "Statements: 1. All compilers are programs. 2. Some programs are open-source.\nConclusions: I. Some compilers are open-source. II. Some open-source are programs.", o: ["Only I follows", "Only II follows", "Both follow", "Neither follows"], a: 1, e: "'Some A are B' always implies 'Some B are A'.", s: "Never assume overlap between unconnected terms." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const items = ["nodes", "servers", "routers", "packets", "threads", "stacks", "queues", "arrays", "graphs"];
+          const A = items[k % items.length], B = items[(k + 1) % items.length], C = items[(k + 2) % items.length];
+          return { d: "Easy", q: `Statements:\n1. All ${A} are ${B}.\n2. All ${B} are ${C}.\nConclusions:\nI. All ${A} are ${C}.\nII. Some ${C} are ${A}.`, o: ["Only I follows", "Only II follows", "Both I and II follow", "Neither follows"], a: 2, e: `A ⊆ B ⊆ C implies both All ${A} are ${C} and Some ${C} are ${A}.`, s: "All A are B + All B are C ⇒ Both I and II follow!" };
+        } else {
+          const target = 20 + k * 2, yVal = Math.floor(target / 2);
+          return { d: "Medium", q: `What is the value of integer x?\nStatement I: x + y = ${target}.\nStatement II: y = ${yVal}.`, o: ["I alone", "II alone", "Both I and II together", "Neither"], a: 2, e: `Combining I and II gives x = ${target - yVal}. Neither alone suffices.`, s: "Two unknowns require two independent equations." };
+        }
+      });
+
+      // 2.6 Clocks, Directions & Seating
+      addTopic(L, "2.6 Clocks, Directions & Seating", [
+        { d: "Medium", q: "P, Q, R, S, T sit facing North. R is at center. P & Q are at ends. S is immediate left of R. Who is immediate right of R?", o: ["P", "Q", "T", "S"], a: 2, e: "R=3, S=2, P/Q={1,5} → Position 4 is T.", s: "Lock fixed anchors (Center, Ends) first." },
+        { d: "Medium", q: "What is the acute angle between the hour and minute hands at 3:40?", o: ["120°", "130°", "135°", "140°"], a: 1, e: "|30(3) − 5.5(40)| = |90 − 220| = 130°.", s: "Angle = |30H − 5.5M|." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const H = 1 + (k % 11), M = (1 + (k % 5)) * 10;
+          let ang = Math.abs(30 * H - 5.5 * M);
+          if (ang > 180) ang = 360 - ang;
+          const { options, answer } = makeOpts(`${ang}°`, [`${ang + 5}°`, `${Math.abs(ang - 10)}°`, `${ang + 15}°`], idx);
+          return { d: "Easy", q: `Find the smaller angle between the hour hand and minute hand of a clock at ${H}:${M}.`, o: options, a: answer, e: `|30(${H}) − 5.5(${M})| = ${Math.abs(30 * H - 5.5 * M)}° → smaller angle = ${ang}°.`, s: "Use |30H − 5.5M|; subtract from 360° if > 180°." };
+        } else {
+          const mult = 1 + (k % 4), a = 3 * mult, b = 4 * mult, hyp = 5 * mult;
+          const { options, answer } = makeOpts(`${hyp} km`, [`${a + b} km`, `${hyp + 2} km`, `${Math.abs(a - b)} km`], idx);
+          return { d: "Easy", q: `A person walks ${a} km North, then turns right and walks ${b} km East. How far are they from the starting point?`, o: options, a: answer, e: `√(${a}² + ${b}²) = ${hyp} km.`, s: `3-4-5 Pythagorean triple scaled by ${mult}.` };
+        }
+      });
+
+      // ---------------- TRACK 3: PROBLEM SOLVING (6 × 20 = 120) ----------------
+      const P = "Problem Solving";
+
+      // 3.1 Time Complexity & Big-O
+      addTopic(P, "3.1 Time Complexity & Big-O", [
+        { d: "Easy", q: "What is the time complexity of this loop?", code: "int i = 1;\nwhile (i < n) {\n    i = i * 2;\n}", o: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], a: 1, e: "i doubles each step → O(log n).", s: "Multiplying/dividing loop variable by constant > 1 gives O(log n)." }
+      ], (k, idx) => {
+        const cases = [
+          { q: "Worst-case time complexity of Binary Search on a sorted array of size n?", a: "O(log n)", d: "Easy", e: "Search space halves each step → O(log n).", s: "Halving every step = O(log n)." },
+          { q: "Worst-case time complexity of Merge Sort?", a: "O(n log n)", d: "Easy", e: "log n levels × O(n) merge per level → O(n log n).", s: "Merge Sort is always O(n log n)." },
+          { q: "Time complexity of two nested loops each running from 1 to n?", a: "O(n²)", d: "Easy", e: "n × n iterations → O(n²).", s: "Two independent 1..n nested loops = O(n²)." },
+          { q: "Average-case lookup time complexity in a Hash Table?", a: "O(1)", d: "Easy", e: "Direct hash index lookup → O(1) average.", s: "Hash map lookup/insert is O(1) average." },
+          { q: "Time complexity of generating all subsets (power set) of an n-element set?", a: "O(2^n)", d: "Medium", e: "2 choices per element → 2^n subsets.", s: "Power set size is always 2^n." }
+        ];
+        const c = cases[k % cases.length];
+        const { options, answer } = makeOpts(c.a, ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n²)", "O(2^n)"], idx);
+        return { d: c.d, q: `[Case #${k + 1}] ${c.q}`, o: options, a: answer, e: c.e, s: c.s };
+      });
+
+      // 3.2 Bit Manipulation
+      addTopic(P, "3.2 Bit Manipulation", [
+        { d: "Medium", q: "What does (n & (n - 1)) == 0 check for a positive integer n > 0?", o: ["n is even", "n is prime", "n is a power of 2", "n has even set bits"], a: 2, e: "Clears lowest set bit; 0 iff n has exactly one set bit.", s: "Brian Kernighan's trick." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const x = 5 + k * 2, sh = 1 + (k % 3), ans = x << sh;
+          const { options, answer } = makeOpts(ans, [ans + 2, x * sh, Math.floor(ans / 2)], idx);
+          return { d: "Easy", q: `Evaluate the bitwise left-shift expression: ${x} << ${sh}.`, o: options, a: answer, e: `${x} × 2^${sh} = ${x} × ${1 << sh} = ${ans}.`, s: "x << k equals x × (2^k)." };
+        } else {
+          const a = 7 + k, b = 12 + k, ans = a ^ b ^ a;
+          const { options, answer } = makeOpts(ans, [a, a + b, 0], idx);
+          return { d: "Easy", q: `What is the result of (${a} ^ ${b} ^ ${a}) where ^ is bitwise XOR?`, o: options, a: answer, e: `a ^ a = 0 and 0 ^ ${b} = ${b}.`, s: "XOR cancels identical pairs instantly!" };
+        }
+      });
+
+      // 3.3 Algorithmic Dry-Runs
+      addTopic(P, "3.3 Algorithmic Dry-Runs", [
+        { d: "Medium", q: "What is the output of f(4)?", code: "int f(int n) {\n    if (n <= 1) return 1;\n    return n + f(n - 2);\n}", o: ["5", "6", "7", "10"], a: 2, e: "f(4) = 4 + f(2) = 4 + 2 + f(0) = 7.", s: "Check base case carefully (f(0) = 1)." }
+      ], (k, idx) => {
+        const n = 3 + (k % 6), c = 1 + (k % 3), ans = (n * (n + 1)) / 2 + c;
+        const { options, answer } = makeOpts(ans, [ans - 1, ans + 2, ans - c], idx);
+        return {
+          d: "Medium",
+          q: `Trace this recursive function and find the return value of sum(${n}):`,
+          code: `int sum(int n) {\n    if (n == 0) return ${c};\n    return n + sum(n - 1);\n}`,
+          o: options, a: answer,
+          e: `sum(${n}) = ${(n * (n + 1)) / 2} + ${c} = ${ans}.`,
+          s: `Sum 1..n is n(n+1)/2, then add the base case (${c}).`
+        };
+      });
+
+      // 3.4 Pigeonhole & Combinatorics
+      addTopic(P, "3.4 Pigeonhole & Combinatorics", [
+        { d: "Easy", q: "A drawer has 10 red, 8 blue, and 6 black socks in the dark. Minimum picks to guarantee a matching pair?", o: ["3", "4", "7", "11"], a: 1, e: "3 colors + 1 = 4 picks.", s: "Pigeonhole: k colors → k + 1 picks." },
+        { d: "Medium", q: "In how many ways can the letters of 'ENGINEERING' be arranged?", o: ["277,200", "277,400", "554,400", "138,600"], a: 0, e: "11! / (3!·3!·2!·2!) = 277,200.", s: "Cancel 6×2=12 and 4×3=12 against 144." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const n = 6 + k, hs = (n * (n - 1)) / 2;
+          const { options, answer } = makeOpts(hs, [hs - n, hs + n, n * n], idx);
+          return { d: "Easy", q: `If ${n} people at a party each shake hands with every other person exactly once, how many total handshakes occur?`, o: options, a: answer, e: `n(n − 1)/2 = (${n} × ${n - 1})/2 = ${hs}.`, s: "Handshakes among n people = nC2 = n(n − 1)/2." };
+        } else {
+          const colors = 4 + (k % 7), ans = colors + 1;
+          const { options, answer } = makeOpts(ans, [colors, colors + 2, colors * 2], idx);
+          return { d: "Easy", q: `A box contains balls of ${colors} different colors. Minimum balls to draw blindly to guarantee at least one matching pair?`, o: options, a: answer, e: `By Pigeonhole Principle: ${colors} + 1 = ${ans}.`, s: "Always k + 1 for 1 pair among k colors." };
+        }
+      });
+
+      // 3.5 Optimization & Game Theory
+      addTopic(P, "3.5 Optimization & Game Theory", [
+        { d: "Medium", q: "1,000 bottles, 1 poisoned. Test strips turn blue on contact; all strips tested in 1 round. Minimum strips needed?", o: ["9", "10", "11", "32"], a: 1, e: "2^10 = 1024 ≥ 1000 → 10 strips.", s: "⌈log₂(N)⌉ tests." },
+        { d: "Hard", q: "Two players take 1, 2, or 3 stones from 21 stones; last stone wins. First move to force a win?", o: ["Take 1 stone", "Take 2 stones", "Take 3 stones", "Second player wins"], a: 0, e: "21 mod 4 = 1 → take 1 to leave multiple of 4.", s: "Take N mod (k + 1) to win." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const bits = 4 + (k % 8), N = Math.pow(2, bits) - 10;
+          const { options, answer } = makeOpts(bits, [bits - 1, bits + 1, bits + 2], idx);
+          return { d: "Medium", q: `Minimum binary test strips needed to identify 1 defective item among ${N} items in a single round?`, o: options, a: answer, e: `2^${bits} = ${1 << bits} ≥ ${N} → ${bits} strips.`, s: "Answer is always ⌈log₂(N)⌉." };
+        } else {
+          const rem = 1 + (k % 3), N = 4 * (4 + (k % 5)) + rem;
+          const { options, answer } = makeOpts(`Take ${rem}`, [`Take ${(rem % 3) + 1}`, `Take ${((rem + 1) % 3) + 1}`, "Second player wins"], idx);
+          return { d: "Hard", q: `Nim Game: Players remove 1, 2, or 3 stones from a pile of ${N} stones. Last stone wins. What is the winning first move?`, o: options, a: answer, e: `${N} mod 4 = ${rem}. Removing ${rem} leaves a multiple of 4.`, s: "Take N mod (k + 1) to force a win!" };
+        }
+      });
+
+      // 3.6 Trees, Graphs & DP Logic
+      addTopic(P, "3.6 Trees, Graphs & DP Logic", [
+        { d: "Medium", q: "A connected undirected simple graph has 15 vertices. Min and max possible edges?", o: ["Min: 14, Max: 105", "Min: 15, Max: 105", "Min: 14, Max: 210", "Min: 13, Max: 120"], a: 0, e: "Min = V−1 = 14; Max = V(V−1)/2 = 105.", s: "Min = V − 1; Max = V(V − 1)/2." },
+        { d: "Hard", q: "Climbing a 6-step staircase taking 1 or 2 steps at a time: how many distinct ways?", o: ["8", "12", "13", "21"], a: 2, e: "Fibonacci: 1, 2, 3, 5, 8, 13.", s: "1-or-2 step staircase = F(n+1)." }
+      ], (k, idx) => {
+        if (k % 2 === 0) {
+          const V = 6 + k, maxE = (V * (V - 1)) / 2;
+          const { options, answer } = makeOpts(maxE, [maxE - V, maxE + V, V * V], idx);
+          return { d: "Easy", q: `What is the maximum number of edges in a simple undirected graph with ${V} vertices?`, o: options, a: answer, e: `V(V − 1)/2 = (${V} × ${V - 1}) / 2 = ${maxE}.`, s: "Complete graph K_V has V(V − 1)/2 edges." };
+        } else {
+          const steps = 4 + (k % 6);
+          let a = 1, b = 2;
+          for (let i = 3; i <= steps; i++) { const t = a + b; a = b; b = t; }
+          const ans = steps === 1 ? 1 : b;
+          const { options, answer } = makeOpts(ans, [ans + 2, ans - 1, ans + 5], idx);
+          return { d: "Medium", q: `How many distinct ways can you climb a ${steps}-step staircase taking 1 or 2 steps at a time?`, o: options, a: answer, e: `ways(n) = ways(n−1) + ways(n−2) gives ways(${steps}) = ${ans}.`, s: "Staircase DP = Fibonacci (1, 2, 3, 5, 8, 13, 21, 34...)." };
+        }
+      });
+
+      return bank;
+    }
+
+    const QUESTIONS = buildQuestionBank();
+
+    /* =====================================================================
+       4. FORMULA VAULT DATA
+       ===================================================================== */
+    const FORMULAS = [
+      { track: "Quantitative Aptitude", badge: "badge-quant", title: "1.2 Unit Digit & Cyclicity", items: ["Digits <code>0, 1, 5, 6</code> keep the SAME unit digit for any positive power", "Digits <code>4, 9</code>: Cycle of 2 (odd/even exponent)", "Digits <code>2, 3, 7, 8</code>: Cycle of 4 — divide last 2 digits of exponent by 4", "Sum of 4 consecutive powers of 2, 3, 7, or 8 ALWAYS ends in <code>0</code>"] },
+      { track: "Quantitative Aptitude", badge: "badge-quant", title: "1.3 Divisibility Rules", items: ["<code>2ⁿ</code> (4, 8, 16, 32): Check last <code>n</code> digits", "<code>3 or 9</code>: Sum of digits divisible by 3 or 9", "<code>11</code>: (Odd-place sum − Even-place sum) divisible by 11", "<code>7 × 11 × 13 = 1001</code> (ABCABC is divisible by all three)"] },
+      { track: "Quantitative Aptitude", badge: "badge-quant", title: "1.4 HCF, LCM & Remainders", items: ["<code>A × B = LCM(A, B) × HCF(A, B)</code>", "Same remainder r: <code>LCM(divisors) + r</code>", "Constant diff k = (div − rem): <code>LCM(divisors) − k</code>", "Fermat's Little Theorem: <code>a^(p−1) ≡ 1 (mod p)</code> for prime p"] },
+      { track: "Quantitative Aptitude", badge: "badge-quant", title: "1.5 Factors & Trailing Zeros", items: ["Trailing zeros in <code>n!</code>: <code>⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + ...</code>", "Total factors of <code>p^a·q^b·r^c</code>: <code>(a+1)(b+1)(c+1)</code>", "Cancellation Remainder: <code>Rem(kA / kB) = k × Rem(A / B)</code>"] },
+      { track: "Quantitative Aptitude", badge: "badge-quant", title: "1.7 Averages & 1.8 Percentages", items: ["AP Average: <code>(First + Last) / 2</code>", "Replacement: <code>New = Old ± (n × avg change)</code>", "Successive % change: <code>a + b + (ab / 100)</code>", "Price up R% → reduce usage by <code>[R / (100 + R)] × 100%</code>"] },
+      { track: "Quantitative Aptitude", badge: "badge-quant", title: "BODMAS, Speed & Work", items: ["<code>a² − b² = (a + b)(a − b)</code> | <code>x² + y² = (x + y)² − 2xy</code>", "<code>1 km/h = 5/18 m/s</code> | <code>1 m/s = 18/5 km/h</code>", "Together: <code>ab / (a + b)</code> | Inlet + Outlet: <code>ab / (b − a)</code>"] },
+      { track: "Logical Thinking", badge: "badge-logic", title: "Coding, Series & Clocks", items: ["Opposite letter pairs (A-Z, B-Y, C-X...): positions sum to <code>27</code>", "Fast-growing series: Check <code>n² ± k</code>, <code>n³ ± k</code>, or <code>n³ − n²</code>", "Clock hand angle: <code>|30H − 5.5M|</code>", "Syllogisms: <code>Some A are B</code> always implies <code>Some B are A</code>"] },
+      { track: "Problem Solving", badge: "badge-ps", title: "Big-O, Bitwise & Graphs", items: ["Halving/Doubling loop: <code>O(log n)</code> | Merge Sort: <code>O(n log n)</code>", "Power of 2 check: <code>n > 0 && (n & (n − 1)) == 0</code>", "Connected graph edges: Min <code>V − 1</code>, Max <code>V(V − 1)/2</code>", "Pigeonhole (1 pair from k colors): <code>k + 1</code> picks"] }
+    ];
+
+    /* =====================================================================
+       5. UTILITIES & CUSTOM MODAL
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function trackBadgeClass(track) {
+      if (track === "Quantitative Aptitude") return "badge-quant";
+      if (track === "Logical Thinking") return "badge-logic";
+      return "badge-ps";
+    }
+    function diffBadgeClass(diff) {
+      if (diff === "Easy") return "badge-easy";
+      if (diff === "Medium") return "badge-medium";
+      return "badge-hard";
+    }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    let modalCallback = null;
+    function openModal(title, msg, onConfirm) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-msg").textContent = msg;
+      modalCallback = onConfirm;
+      document.getElementById("custom-modal").classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("custom-modal").classList.remove("open");
+      modalCallback = null;
+    }
+
+    /* =====================================================================
+       6. NAVIGATION & THEME
+       ===================================================================== */
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-view") === viewName);
+      });
+      if (viewName === "dashboard") renderDashboard();
+      if (viewName === "practice") renderPracticeHub();
+      if (viewName === "formulas") renderFormulas();
+      if (viewName === "leaderboard") renderLeaderboard();
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme || "light");
+      document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+
+    /* =====================================================================
+       7. DASHBOARD
+       ===================================================================== */
+    function renderDashboard() {
+      const totalQ = QUESTIONS.length;
+      const solvedIds = Object.keys(state.solved);
+      const solvedCount = solvedIds.length;
+      const correctCount = solvedIds.filter(id => state.solved[id] && state.solved[id].correct).length;
+      const accuracy = solvedCount ? Math.round((correctCount / solvedCount) * 100) : 0;
+      const readiness = Math.round((solvedCount / totalQ) * 50 + (solvedCount ? (accuracy / 100) * 50 : 0));
+
+      document.getElementById("stat-solved").textContent = `${solvedCount} / ${totalQ}`;
+      document.getElementById("stat-bookmarked").textContent = `${state.bookmarks.length} bookmarked`;
+      document.getElementById("stat-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("stat-correct-detail").textContent = `${correctCount} correct answers`;
+      document.getElementById("stat-streak").textContent = `${state.streak} ${state.streak === 1 ? "Day" : "Days"}`;
+      document.getElementById("stat-readiness").textContent = `${readiness} / 100`;
+
+      const tracks = [
+        { name: "Quantitative Aptitude", bar: "prog-quant", label: "prog-quant-label", badge: "badge-quant" },
+        { name: "Logical Thinking", bar: "prog-logic", label: "prog-logic-label", badge: "badge-logic" },
+        { name: "Problem Solving", bar: "prog-ps", label: "prog-ps-label", badge: "badge-ps" }
+      ];
+
+      tracks.forEach(t => {
+        const tQs = QUESTIONS.filter(q => q.track === t.name);
+        const tSolved = tQs.filter(q => state.solved[q.id]).length;
+        const pct = tQs.length ? Math.round((tSolved / tQs.length) * 100) : 0;
+        document.getElementById(t.bar).style.width = pct + "%";
+        document.getElementById(t.label).textContent = `${tSolved} / ${tQs.length} (${pct}%)`;
+      });
+
+      const mockBox = document.getElementById("last-mock-summary");
+      if (state.mockHistory && state.mockHistory.length > 0) {
+        mockBox.innerHTML = `<div class="mock-history-list">` + state.mockHistory.slice(0, 5).map(m => {
+          const mins = Math.floor(m.timeSec / 60), secs = m.timeSec % 60;
+          return `
+            <div class="mock-history-item">
+              <div>
+                <strong style="color:var(--text);">${escapeHtml(m.topic || m.mode || "Mock Test")}</strong>
+                <div style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(m.date)} • ${mins}m ${secs}s</div>
+              </div>
+              <div style="text-align:right;">
+                <strong style="color:var(--primary);">${m.score}/${m.total}</strong>
+                <div style="font-size:0.74rem; color:var(--success); font-weight:700;">${m.accuracy}%</div>
+              </div>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      } else {
+        mockBox.textContent = "No mock test taken yet. Benchmark your speed with a 15-question Mixed Mock or a 20-question Topic Sprint.";
+      }
+
+      const explorer = document.getElementById("dashboard-topic-explorer");
+      explorer.innerHTML = "";
+      tracks.forEach(t => {
+        const group = document.createElement("div");
+        group.className = "topic-group";
+        const title = document.createElement("div");
+        title.className = "topic-group-title";
+        title.innerHTML = `<span class="badge ${t.badge}">${t.name}</span>`;
+        group.appendChild(title);
+
+        const pillsWrap = document.createElement("div");
+        pillsWrap.className = "topic-pills";
+        const tQs = QUESTIONS.filter(q => q.track === t.name);
+        const topics = [...new Set(tQs.map(q => q.topic))];
+        topics.forEach(topic => {
+          const qs = tQs.filter(q => q.topic === topic);
+          const done = qs.filter(q => state.solved[q.id]).length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "topic-pill";
+          btn.innerHTML = `<span>${escapeHtml(topic)}</span><span class="pill-cnt">${done}/${qs.length}</span>`;
+          btn.addEventListener("click", () => {
+            document.getElementById("filter-track").value = t.name;
+            populateTopicDropdown();
+            document.getElementById("filter-topic").value = topic;
+            document.getElementById("filter-search").value = "";
+            document.getElementById("filter-bookmark").checked = false;
+            switchView("practice");
+          });
+          pillsWrap.appendChild(btn);
+        });
+        group.appendChild(pillsWrap);
+        explorer.appendChild(group);
+      });
+    }
+
+    /* =====================================================================
+       8. PRACTICE HUB
+       ===================================================================== */
+    let currentPracticeId = 1;
+
+    function populateTopicDropdown() {
+      const track = document.getElementById("filter-track").value;
+      const sel = document.getElementById("filter-topic");
+      const relevant = track === "All" ? QUESTIONS : QUESTIONS.filter(q => q.track === track);
+      const topics = [...new Set(relevant.map(q => q.topic))];
+      sel.innerHTML = `<option value="All">All Topics (${topics.length})</option>` +
+        topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (20)</option>`).join("");
+    }
+
+    function renderPracticeTopicPills() {
+      const track = document.getElementById("filter-track").value;
+      const activeTopic = document.getElementById("filter-topic").value;
+      const relevant = track === "All" ? QUESTIONS : QUESTIONS.filter(q => q.track === track);
+      const topics = [...new Set(relevant.map(q => q.topic))];
+      const wrap = document.getElementById("practice-topic-pills");
+      wrap.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "topic-pill" + (activeTopic === "All" ? " active" : "");
+      allBtn.innerHTML = `All <span class="pill-cnt">${relevant.length}</span>`;
+      allBtn.addEventListener("click", () => {
+        document.getElementById("filter-topic").value = "All";
+        renderPracticeHub();
+      });
+      wrap.appendChild(allBtn);
+
+      topics.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "topic-pill" + (activeTopic === t ? " active" : "");
+        btn.innerHTML = `${escapeHtml(t)} <span class="pill-cnt">20</span>`;
+        btn.addEventListener("click", () => {
+          document.getElementById("filter-topic").value = t;
+          renderPracticeHub();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getFilteredQuestions() {
+      const track = document.getElementById("filter-track").value;
+      const topic = document.getElementById("filter-topic").value;
+      const diff = document.getElementById("filter-diff").value;
+      const bmOnly = document.getElementById("filter-bookmark").checked;
+      const search = (document.getElementById("filter-search").value || "").toLowerCase().trim();
+
+      return QUESTIONS.filter(q => {
+        if (track !== "All" && q.track !== track) return false;
+        if (topic !== "All" && q.topic !== topic) return false;
+        if (diff !== "All" && q.difficulty !== diff) return false;
+        if (bmOnly && !state.bookmarks.includes(q.id)) return false;
+        if (search && !(q.question.toLowerCase().includes(search) || q.topic.toLowerCase().includes(search))) return false;
+        return true;
+      });
+    }
+
+    function renderPracticeHub() {
+      renderPracticeTopicPills();
+      const list = getFilteredQuestions();
+      document.getElementById("practice-count").textContent = `${list.length} question${list.length === 1 ? "" : "s"}`;
+      const listEl = document.getElementById("practice-q-list");
+      const cardEl = document.getElementById("practice-q-card");
+
+      if (!list.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); font-size:0.88rem;">No matching questions.</div>`;
+        cardEl.innerHTML = `<p style="color:var(--text-muted);">Try clearing your search or changing filters.</p>`;
+        return;
+      }
+
+      if (!list.some(q => q.id === currentPracticeId)) currentPracticeId = list[0].id;
+
+      listEl.innerHTML = "";
+      list.forEach(q => {
+        const s = state.solved[q.id];
+        const status = s ? (s.correct ? "✅" : "❌") : "○";
+        const bm = state.bookmarks.includes(q.id) ? "⭐ " : "";
+        const item = document.createElement("div");
+        item.className = "q-item" + (q.id === currentPracticeId ? " active" : "");
+        item.innerHTML = `
+          <div class="q-item-top"><span>Q${q.id} • ${escapeHtml(q.topic)}</span><span>${bm}${status}</span></div>
+          <div class="q-item-title">${escapeHtml(q.question)}</div>
+        `;
+        item.addEventListener("click", () => {
+          currentPracticeId = q.id;
+          renderPracticeHub();
+        });
+        listEl.appendChild(item);
+      });
+
+      const q = QUESTIONS.find(x => x.id === currentPracticeId);
+      const idx = list.findIndex(x => x.id === currentPracticeId);
+      const solved = state.solved[q.id];
+      const isBm = state.bookmarks.includes(q.id);
+      const keys = ["A", "B", "C", "D"];
+
+      cardEl.innerHTML = `
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge ${trackBadgeClass(q.track)}">${escapeHtml(q.track)}</span>
+            <span class="badge ${diffBadgeClass(q.difficulty)}">${escapeHtml(q.difficulty)}</span>
+            <span style="font-size:0.84rem; font-weight:600; color:var(--text-muted);">${escapeHtml(q.topic)}</span>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnToggleBm" type="button">${isBm ? "⭐ Bookmarked" : "☆ Bookmark"}</button>
+        </div>
+        <div class="q-text">Q${q.id}. ${escapeHtml(q.question)}</div>
+        ${q.code ? `<pre class="q-code">${escapeHtml(q.code)}</pre>` : ""}
+        <div class="options-list" id="practice-options"></div>
+        ${solved ? `
+          <div class="explanation-box">
+            <h4>${solved.correct ? "✅ Correct!" : "❌ Incorrect — Correct Answer: " + keys[q.answer]}</h4>
+            <p>${escapeHtml(q.explanation)}</p>
+            <div class="shortcut-box"><strong>⚡ Pro Shortcut</strong>${escapeHtml(q.shortcut)}</div>
+          </div>
+        ` : ""}
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+          <button class="btn btn-outline btn-sm" id="btnPrevQ" type="button" ${idx <= 0 ? "disabled" : ""}>← Previous</button>
+          <div style="display:flex; gap:8px;">
+            ${solved ? `<button class="btn btn-outline btn-sm" id="btnRetryQ" type="button">Retry</button>` : ""}
+            <button class="btn btn-primary btn-sm" id="btnNextQ" type="button" ${idx >= list.length - 1 ? "disabled" : ""}>Next →</button>
+          </div>
+        </div>
+      `;
+
+      const optWrap = document.getElementById("practice-options");
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "option-btn";
+        if (solved) {
+          if (i === q.answer) cls += " correct";
+          else if (i === solved.selected && !solved.correct) cls += " wrong";
+        }
+        btn.className = cls;
+        btn.innerHTML = `<span class="option-key">${keys[i]}</span><span>${escapeHtml(opt)}</span>`;
+        btn.addEventListener("click", () => {
+          dbSaveAttempt(q, i, i === q.answer);
+          renderPracticeHub();
+        });
+        optWrap.appendChild(btn);
+      });
+
+      document.getElementById("btnToggleBm").addEventListener("click", () => {
+        dbToggleBookmark(q);
+        renderPracticeHub();
+      });
+      document.getElementById("btnPrevQ").addEventListener("click", () => {
+        if (idx > 0) { currentPracticeId = list[idx - 1].id; renderPracticeHub(); }
+      });
+      document.getElementById("btnNextQ").addEventListener("click", () => {
+        if (idx < list.length - 1) { currentPracticeId = list[idx + 1].id; renderPracticeHub(); }
+      });
+      const retryBtn = document.getElementById("btnRetryQ");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          dbDeleteAttempt(q.id);
+          renderPracticeHub();
+        });
+      }
+    }
+
+    /* =====================================================================
+       9. MOCK TEST & 20-QUESTION TOPIC SPRINT SIMULATOR
+       ===================================================================== */
+    let mockSession = null;
+    let mockInterval = null;
+
+    function populateSprintTopics() {
+      const sel = document.getElementById("sprint-topic-select");
+      const topics = [...new Set(QUESTIONS.map(q => q.topic))];
+      sel.innerHTML = topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (20 Qs)</option>`).join("");
+    }
+
+    function startMock(mode) {
+      let questions = [];
+      let duration = 900;
+      let label = "Mixed Placement Mock";
+
+      if (mode === "topic") {
+        const topic = document.getElementById("sprint-topic-select").value;
+        questions = shuffle(QUESTIONS.filter(q => q.topic === topic));
+        duration = 1200;
+        label = `Topic Sprint: ${topic}`;
+      } else {
+        const qQuant = shuffle(QUESTIONS.filter(q => q.track === "Quantitative Aptitude")).slice(0, 5);
+        const qLogic = shuffle(QUESTIONS.filter(q => q.track === "Logical Thinking")).slice(0, 5);
+        const qPs = shuffle(QUESTIONS.filter(q => q.track === "Problem Solving")).slice(0, 5);
+        questions = shuffle([].concat(qQuant, qLogic, qPs));
+      }
+
+      mockSession = { mode, label, questions, answers: {}, marked: {}, current: 0, remaining: duration, totalTime: duration };
+
+      document.getElementById("mock-intro").style.display = "none";
+      document.getElementById("mock-report").style.display = "none";
+      document.getElementById("mock-active").style.display = "block";
+      document.getElementById("mock-mode-title").textContent = label;
+
+      clearInterval(mockInterval);
+      updateMockTimer();
+      mockInterval = setInterval(() => {
+        mockSession.remaining--;
+        updateMockTimer();
+        if (mockSession.remaining <= 0) finishMockTest(true);
+      }, 1000);
+
+      renderMockActive();
+    }
+
+    function updateMockTimer() {
+      const m = Math.floor(mockSession.remaining / 60), s = mockSession.remaining % 60;
+      const el = document.getElementById("mock-timer");
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      el.classList.toggle("urgent", mockSession.remaining <= 120);
+    }
+
+    function renderMockActive() {
+      const idx = mockSession.current;
+      const q = mockSession.questions[idx];
+      const sel = mockSession.answers[idx];
+      const isMarked = !!mockSession.marked[idx];
+      const keys = ["A", "B", "C", "D"];
+
+      document.getElementById("mock-progress-text").textContent = `Question ${idx + 1} of ${mockSession.questions.length}`;
+
+      const area = document.getElementById("mock-question-area");
+      area.innerHTML = `
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="badge ${trackBadgeClass(q.track)}">${escapeHtml(q.track)}</span>
+            <span class="badge ${diffBadgeClass(q.difficulty)}">${escapeHtml(q.difficulty)}</span>
+          </div>
+          <span style="font-size:0.84rem; color:var(--text-muted); font-weight:600;">${escapeHtml(q.topic)}</span>
+        </div>
+        <div class="q-text">Q${idx + 1}. ${escapeHtml(q.question)}</div>
+        ${q.code ? `<pre class="q-code">${escapeHtml(q.code)}</pre>` : ""}
+        <div class="options-list" id="mock-opts"></div>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-purple btn-sm" id="btnMockMark" type="button">${isMarked ? "★ Unmark Review" : "☆ Mark for Review"}</button>
+            <button class="btn btn-outline btn-sm" id="btnMockClear" type="button">Clear</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" id="btnMockPrev" type="button" ${idx === 0 ? "disabled" : ""}>← Prev</button>
+            ${idx < mockSession.questions.length - 1
+              ? `<button class="btn btn-primary btn-sm" id="btnMockNext" type="button">Save &amp; Next →</button>`
+              : `<button class="btn btn-success btn-sm" id="btnMockFinish" type="button">Finish &amp; Submit</button>`
+            }
+          </div>
+        </div>
+      `;
+
+      const optWrap = document.getElementById("mock-opts");
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (sel === i ? " selected" : "");
+        btn.innerHTML = `<span class="option-key">${keys[i]}</span><span>${escapeHtml(opt)}</span>`;
+        btn.addEventListener("click", () => {
+          mockSession.answers[idx] = i;
+          renderMockActive();
+        });
+        optWrap.appendChild(btn);
+      });
+
+      document.getElementById("btnMockMark").addEventListener("click", () => {
+        mockSession.marked[idx] = !mockSession.marked[idx];
+        renderMockActive();
+      });
+      document.getElementById("btnMockClear").addEventListener("click", () => {
+        delete mockSession.answers[idx];
+        renderMockActive();
+      });
+      document.getElementById("btnMockPrev").addEventListener("click", () => {
+        if (idx > 0) { mockSession.current--; renderMockActive(); }
+      });
+      const nextBtn = document.getElementById("btnMockNext");
+      if (nextBtn) nextBtn.addEventListener("click", () => { mockSession.current++; renderMockActive(); });
+      const finBtn = document.getElementById("btnMockFinish");
+      if (finBtn) finBtn.addEventListener("click", promptSubmitMock);
+
+      const pal = document.getElementById("mock-palette");
+      pal.innerHTML = "";
+      mockSession.questions.forEach((_, i) => {
+        const hasAns = mockSession.answers[i] !== undefined;
+        const marked = !!mockSession.marked[i];
+        let cls = "pal-btn";
+        if (hasAns && marked) cls += " ans-review";
+        else if (hasAns) cls += " answered";
+        else if (marked) cls += " review";
+        if (i === idx) cls += " current";
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = cls;
+        b.textContent = String(i + 1);
+        b.addEventListener("click", () => { mockSession.current = i; renderMockActive(); });
+        pal.appendChild(b);
+      });
+    }
+
+    function promptSubmitMock() {
+      const ansCount = Object.keys(mockSession.answers).length;
+      openModal(
+        "Submit Test?",
+        `You have answered ${ansCount} of ${mockSession.questions.length} questions. Submit now to view your performance report?`,
+        () => { closeModal(); finishMockTest(false); }
+      );
+    }
+
+    function finishMockTest(auto) {
+      clearInterval(mockInterval);
+      const total = mockSession.questions.length;
+      let correct = 0, attempted = 0;
+      const sec = {};
+
+      mockSession.questions.forEach((q, i) => {
+        const key = mockSession.mode === "topic" ? q.difficulty : q.track;
+        if (!sec[key]) sec[key] = { total: 0, correct: 0 };
+        sec[key].total++;
+        const u = mockSession.answers[i];
+        if (u !== undefined) {
+          attempted++;
+          if (u === q.answer) { correct++; sec[key].correct++; }
+        }
+      });
+
+      const accuracy = attempted ? Math.round((correct / attempted) * 100) : 0;
+      const timeSec = mockSession.totalTime - mockSession.remaining;
+      const mins = Math.floor(timeSec / 60), secs = timeSec % 60;
+
+      const record = {
+        mode: mockSession.mode,
+        topic: mockSession.label,
+        score: correct,
+        total,
+        accuracy,
+        timeSec,
+        date: new Date().toLocaleDateString(),
+        timestamp: Date.now()
+      };
+      dbAddMockResult(record);
+
+      document.getElementById("mock-active").style.display = "none";
+      const report = document.getElementById("mock-report");
+      report.style.display = "block";
+      const keys = ["A", "B", "C", "D"];
+
+      const barsHtml = Object.entries(sec).map(([name, st]) => {
+        const pct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+        return `
+          <div class="progress-row">
+            <div class="progress-head"><span>${escapeHtml(name)}</span><span>${st.correct} / ${st.total} (${pct}%)</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${pct}%; background:var(--primary);"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      const reviewHtml = mockSession.questions.map((q, i) => {
+        const u = mockSession.answers[i];
+        const badge = u === undefined
+          ? `<span class="badge badge-medium">Skipped</span>`
+          : (u === q.answer ? `<span class="badge badge-easy">Correct</span>` : `<span class="badge badge-hard">Incorrect</span>`);
+        return `
+          <div class="card" style="margin-bottom:14px;">
+            <div class="q-meta">
+              <div class="q-tags"><strong>Q${i + 1}</strong><span class="badge ${trackBadgeClass(q.track)}">${escapeHtml(q.topic)}</span>${badge}</div>
+            </div>
+            <div style="font-weight:600; margin-bottom:8px; white-space:pre-line;">${escapeHtml(q.question)}</div>
+            ${q.code ? `<pre class="q-code">${escapeHtml(q.code)}</pre>` : ""}
+            <div style="font-size:0.88rem; margin-bottom:8px;">
+              <strong>Your Answer:</strong> ${u === undefined ? "Skipped" : `${keys[u]}. ${escapeHtml(q.options[u])}`} &nbsp;|&nbsp;
+              <strong style="color:var(--success);">Correct:</strong> ${keys[q.answer]}. ${escapeHtml(q.options[q.answer])}
+            </div>
+            <div class="explanation-box" style="margin-top:8px;">
+              <p>${escapeHtml(q.explanation)}</p>
+              <div class="shortcut-box"><strong>⚡ Pro Shortcut</strong>${escapeHtml(q.shortcut)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      report.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+          <div>
+            <h1 style="font-size:1.55rem; font-weight:800;">${escapeHtml(mockSession.label)} — Report</h1>
+            <p style="font-size:0.88rem; color:var(--text-muted);">${auto ? "Time expired — auto-submitted." : "Detailed breakdown and answer review."}</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary btn-sm" id="btnNewMock" type="button">Take Another Test</button>
+            <button class="btn btn-outline btn-sm" id="btnBackDash" type="button">Dashboard</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Score</div><div class="stat-value" style="color:var(--primary)">${correct} / ${total}</div></div>
+          <div class="stat-card"><div class="stat-label">Attempted</div><div class="stat-value">${attempted} / ${total}</div></div>
+          <div class="stat-card"><div class="stat-label">Accuracy</div><div class="stat-value" style="color:var(--success)">${accuracy}%</div></div>
+          <div class="stat-card"><div class="stat-label">Time Taken</div><div class="stat-value">${mins}m ${secs}s</div></div>
+        </div>
+        <div class="card" style="margin-bottom:22px;">
+          <h2 style="font-size:1.05rem; margin-bottom:14px;">Performance Breakdown</h2>
+          ${barsHtml}
+        </div>
+        <h2 style="font-size:1.1rem; margin-bottom:12px;">Full Answer Review</h2>
+        ${reviewHtml}
+      `;
+
+      document.getElementById("btnNewMock").addEventListener("click", () => {
+        report.style.display = "none";
+        document.getElementById("mock-intro").style.display = "block";
+      });
+      document.getElementById("btnBackDash").addEventListener("click", () => switchView("dashboard"));
+    }
+
+    /* =====================================================================
+       10. FORMULA VAULT & LEADERBOARD / DB STATUS
+       ===================================================================== */
+    function renderLeaderboard() {
+      const uid = activeProfile ? activeProfile.uid : "Not signed in";
+      const nameEl = document.getElementById("db-profile-name");
+      const emailEl = document.getElementById("db-profile-email");
+      const typeEl = document.getElementById("db-profile-type");
+      const uidEl = document.getElementById("db-profile-uid");
+
+      const engineLabel = dbMode === "cloud" ? "Cloud Firestore" : "Browser IndexedDB";
+      if (nameEl) nameEl.textContent = activeProfile ? activeProfile.displayName : "—";
+      if (emailEl) emailEl.textContent = activeProfile && activeProfile.email ? activeProfile.email : "Guest Session";
+      if (typeEl) typeEl.textContent = activeProfile ? (activeProfile.isGuest ? `Guest (${engineLabel})` : `Registered Account (${engineLabel})`) : "—";
+      if (uidEl) uidEl.textContent = uid;
+
+      const modelsEl = document.getElementById("db-models-summary");
+      if (modelsEl) {
+        const models = [
+          { name: "profile/info", count: activeProfile ? 1 : 0, desc: "User profile & prefs" },
+          { name: "attempts", count: Object.keys(state.solved).length, desc: "Solved question docs" },
+          { name: "bookmarks", count: state.bookmarks.length, desc: "Saved question docs" },
+          { name: "mock_results", count: state.mockHistory.length, desc: "Exam & sprint logs" },
+          { name: "leaderboard", count: leaderboardRows.length, desc: "Public student ranks" }
+        ];
+        modelsEl.innerHTML = models.map(m => `
+          <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:9px; padding:10px;">
+            <div style="font-family:var(--mono); font-size:0.78rem; font-weight:700; color:var(--primary);">${m.name}</div>
+            <div style="font-size:1.15rem; font-weight:800; margin:2px 0;">${m.count} <span style="font-size:0.74rem; font-weight:600; color:var(--text-muted);">docs</span></div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">${m.desc}</div>
+          </div>
+        `).join("");
+      }
+
+      const lbCount = document.getElementById("lb-count");
+      if (lbCount) lbCount.textContent = `${leaderboardRows.length} Student${leaderboardRows.length === 1 ? "" : "s"}`;
+
+      const tbody = document.getElementById("leaderboard-tbody");
+      if (!tbody) return;
+      if (!leaderboardRows.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="padding:18px; text-align:center; color:var(--text-muted);">Solve a question or finish a mock test to appear on the live leaderboard!</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = leaderboardRows.map((row, idx) => {
+        const isMe = activeProfile && row.userId === activeProfile.uid;
+        return `
+          <tr style="border-bottom:1px solid var(--border); ${isMe ? "background:var(--primary-soft);" : ""}">
+            <td style="padding:10px 8px; font-weight:800;">#${idx + 1}</td>
+            <td style="padding:10px 8px; font-weight:700;">
+              ${escapeHtml(row.displayName || "Student")}
+              ${isMe ? `<span class="badge badge-quant" style="margin-left:6px;">You</span>` : ""}
+            </td>
+            <td style="padding:10px 8px;">${row.solvedCount || 0} / ${QUESTIONS.length}</td>
+            <td style="padding:10px 8px; color:var(--success); font-weight:700;">${row.accuracy || 0}%</td>
+            <td style="padding:10px 8px;">${row.streak || 1}d</td>
+            <td style="padding:10px 8px; font-weight:800; color:var(--primary);">${row.readinessScore || 0} / 100</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderFormulas() {
+      const q = (document.getElementById("formula-search").value || "").toLowerCase().trim();
+      const filtered = FORMULAS.filter(f =>
+        !q || f.title.toLowerCase().includes(q) || f.track.toLowerCase().includes(q) || f.items.some(i => i.toLowerCase().includes(q))
+      );
+      const grid = document.getElementById("formula-grid");
+      grid.innerHTML = filtered.length
+        ? filtered.map(f => `
+            <div class="card formula-card">
+              <span class="badge ${f.badge}">${f.track}</span>
+              <h3>${f.title}</h3>
+              <ul class="formula-list">${f.items.map(it => `<li>${it}</li>`).join("")}</ul>
+            </div>
+          `).join("")
+        : `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No matching formulas found.</div>`;
+    }
+
+    /* =====================================================================
+       11. SAFE ARITHMETIC PARSER & SCRATCHPAD (ZERO eval / Function)
+       ===================================================================== */
+    let calcExpr = "";
+
+    function safeEvalArithmetic(expr) {
+      const tokens = expr.match(/(\d+\.?\d*|\.\d+|[+\-*/%()])/g);
+      if (!tokens || tokens.join("") !== expr.replace(/\s+/g, "")) throw new Error("Bad token");
+      let pos = 0;
+      function parseExpr() {
+        let val = parseTerm();
+        while (pos < tokens.length && (tokens[pos] === "+" || tokens[pos] === "-")) {
+          const op = tokens[pos++];
+          const right = parseTerm();
+          val = op === "+" ? val + right : val - right;
+        }
+        return val;
+      }
+      function parseTerm() {
+        let val = parseFactor();
+        while (pos < tokens.length && (tokens[pos] === "*" || tokens[pos] === "/" || tokens[pos] === "%")) {
+          const op = tokens[pos++];
+          const right = parseFactor();
+          if (op === "*") val *= right;
+          else if (op === "/") {
+            if (right === 0) throw new Error("Div0");
+            val /= right;
+          } else val %= right;
+        }
+        return val;
+      }
+      function parseFactor() {
+        if (tokens[pos] === "+") { pos++; return parseFactor(); }
+        if (tokens[pos] === "-") { pos++; return -parseFactor(); }
+        if (tokens[pos] === "(") {
+          pos++;
+          const val = parseExpr();
+          if (tokens[pos] !== ")") throw new Error("Unclosed paren");
+          pos++;
+          return val;
+        }
+        const num = Number(tokens[pos++]);
+        if (Number.isNaN(num)) throw new Error("Bad number");
+        return num;
+      }
+      const res = parseExpr();
+      if (pos !== tokens.length) throw new Error("Trailing tokens");
+      if (!Number.isFinite(res)) throw new Error("Not finite");
+      return Math.round(res * 1e6) / 1e6;
+    }
+
+    /* =====================================================================
+       12. APP INITIALIZATION & EVENT WIRING
+       ===================================================================== */
+    async function init() {
+      applyTheme();
+      populateTopicDropdown();
+      populateSprintTopics();
+
+      let authMode = "signin";
+      const tabSignin = document.getElementById("tab-signin");
+      const tabSignup = document.getElementById("tab-signup");
+      const groupName = document.getElementById("group-name");
+      const submitBtn = document.getElementById("auth-submit-btn");
+
+      function setAuthMode(mode) {
+        authMode = mode;
+        tabSignin.classList.toggle("active", mode === "signin");
+        tabSignup.classList.toggle("active", mode === "signup");
+        groupName.style.display = mode === "signup" ? "block" : "none";
+        submitBtn.textContent = mode === "signup" ? "Create Account" : "Sign In";
+        showAuthError("");
+      }
+
+      tabSignin.addEventListener("click", () => setAuthMode("signin"));
+      tabSignup.addEventListener("click", () => setAuthMode("signup"));
+
+      // Initialize Hybrid DB Engine (Cloud Firestore in Preview, IndexedDB when downloaded)
+      setSyncStatus("syncing", "● Initializing DB...");
+      await initDatabaseEngine();
+      await ensureAuthenticated();
+
+      // Auto-restore active session if returning
+      if (dbMode === "cloud" && db && currentUser) {
+        try {
+          const profSnap = await fb.getDoc(fb.doc(db, "artifacts", appId, "users", currentUser.uid, "profile", "info"));
+          if (profSnap.exists() && profSnap.data().displayName) {
+            const p = profSnap.data();
+            activeProfile = {
+              uid: currentUser.uid,
+              email: p.email || "",
+              displayName: p.displayName,
+              isGuest: !!p.isGuest,
+              accountKey: p.accountKey || null
+            };
+            startDataSync();
+          }
+        } catch (e) {
+          console.error("Cloud profile check failed:", e);
+        }
+      } else {
+        try {
+          const savedSess = await idbOp("session", "readonly", s => s.get("active"));
+          if (savedSess && savedSess.profile) {
+            activeProfile = savedSess.profile;
+            startDataSync();
+          }
+        } catch (e) {
+          console.error("Local session check failed:", e);
+        }
+      }
+      updateAuthUI();
+
+      document.getElementById("auth-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showAuthError("");
+        const email = document.getElementById("auth-email").value.trim().toLowerCase();
+        const password = document.getElementById("auth-password").value;
+        const displayName = document.getElementById("auth-name").value.trim();
+
+        if (authMode === "signup" && !displayName) {
+          showAuthError("Please enter your full name.");
+          return;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showAuthError("Please enter a valid email address.");
+          return;
+        }
+        if (!password || password.length < 6) {
+          showAuthError("Password must be at least 6 characters.");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = authMode === "signup" ? "Creating Account..." : "Signing In...";
+
+        try {
+          const accKey = emailToKey(email);
+          const passHash = simpleHash(password);
+
+          if (dbMode === "cloud" && db) {
+            const user = await ensureAuthenticated();
+            if (!user) throw new Error("Auth failed");
+            const accRef = fb.doc(db, "artifacts", appId, "public", "data", "accounts", accKey);
+            const accSnap = await fb.getDoc(accRef);
+
+            if (authMode === "signup") {
+              if (accSnap.exists()) {
+                showAuthError("An account with this email already exists. Please Sign In.");
+                return;
+              }
+              await fb.setDoc(accRef, { email, displayName, passHash, ownerUid: user.uid, createdAt: Date.now() });
+              activeProfile = { uid: user.uid, email, displayName, isGuest: false, accountKey: accKey };
+            } else {
+              if (!accSnap.exists()) {
+                showAuthError("No account found for this email. Click 'Create Account' to register.");
+                return;
+              }
+              const accData = accSnap.data();
+              if (accData.passHash !== passHash) {
+                showAuthError("Incorrect password. Please try again.");
+                return;
+              }
+              activeProfile = { uid: user.uid, email: accData.email, displayName: accData.displayName, isGuest: false, accountKey: accKey };
+            }
+          } else {
+            // Permanent Built-in IndexedDB Mode (for downloaded HTML files)
+            const existing = await idbOp("accounts", "readonly", s => s.get(accKey));
+            if (authMode === "signup") {
+              if (existing) {
+                showAuthError("An account with this email already exists. Please Sign In.");
+                return;
+              }
+              await idbOp("accounts", "readwrite", s => s.put({
+                accountKey: accKey, email, displayName, passHash, createdAt: Date.now()
+              }));
+              activeProfile = { uid: accKey, email, displayName, isGuest: false, accountKey: accKey };
+            } else {
+              if (!existing) {
+                showAuthError("No account found for this email. Click 'Create Account' to register.");
+                return;
+              }
+              if (existing.passHash !== passHash) {
+                showAuthError("Incorrect password. Please try again.");
+                return;
+              }
+              activeProfile = { uid: accKey, email: existing.email, displayName: existing.displayName, isGuest: false, accountKey: accKey };
+            }
+            await idbOp("session", "readwrite", s => s.put({ id: "active", profile: activeProfile }));
+          }
+
+          await dbSaveProfile();
+          startDataSync();
+          updateAuthUI();
+        } catch (err) {
+          console.error("Auth DB error:", err);
+          showAuthError("Could not complete request. Please try again.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = authMode === "signup" ? "Create Account" : "Sign In";
+        }
+      });
+
+      document.getElementById("btn-guest-login").addEventListener("click", async () => {
+        showAuthError("");
+        const guestBtn = document.getElementById("btn-guest-login");
+        guestBtn.disabled = true;
+        guestBtn.textContent = "Entering as Guest...";
+        try {
+          let uid = "guest_local";
+          if (dbMode === "cloud") {
+            const user = await ensureAuthenticated();
+            if (user) uid = user.uid;
+          }
+          activeProfile = { uid, email: "", displayName: "Guest Student", isGuest: true, accountKey: null };
+          if (dbMode !== "cloud") {
+            await idbOp("session", "readwrite", s => s.put({ id: "active", profile: activeProfile }));
+          }
+          await dbSaveProfile();
+          startDataSync();
+          updateAuthUI();
+        } finally {
+          guestBtn.disabled = false;
+          guestBtn.textContent = "Continue as Guest";
+        }
+      });
+
+      document.getElementById("btnAuthAction").addEventListener("click", () => {
+        const doSignOut = async () => {
+          closeModal();
+          stopRealtimeListeners();
+          if (dbMode !== "cloud") {
+            try { await idbOp("session", "readwrite", s => s.delete("active")); } catch (_) {}
+          }
+          activeProfile = null;
+          state = createDefaultState();
+          applyTheme();
+          document.getElementById("scratch-notes").value = "";
+          document.getElementById("auth-password").value = "";
+          setAuthMode("signin");
+          updateAuthUI();
+        };
+
+        if (activeProfile && !activeProfile.isGuest) {
+          openModal("Sign Out?", "All your progress is safely stored in the database. Sign out now?", doSignOut);
+        } else {
+          doSignOut();
+        }
+      });
+
+      // Navbar & Hero
+      document.getElementById("brandBtn").addEventListener("click", () => switchView("dashboard"));
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchView(btn.getAttribute("data-view")));
+      });
+      document.getElementById("themeToggle").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme();
+        dbSaveProfile({ theme: state.theme });
+      });
+      document.getElementById("heroStartMock").addEventListener("click", () => { switchView("mock"); startMock("mixed"); });
+      document.getElementById("heroOpenPractice").addEventListener("click", () => switchView("practice"));
+      document.getElementById("dashGoMock").addEventListener("click", () => switchView("mock"));
+      document.getElementById("dashGoFormulas").addEventListener("click", () => switchView("formulas"));
+      document.getElementById("btnResetStats").addEventListener("click", () => {
+        openModal("Reset All Progress?", "This will permanently delete your solved attempts, bookmarks, and mock history from the database.", async () => {
+          closeModal();
+          await dbResetAllUserData();
+          renderDashboard();
+          renderPracticeHub();
+          renderLeaderboard();
+        });
+      });
+
+      // Practice Filters
+      document.getElementById("filter-track").addEventListener("change", () => { populateTopicDropdown(); renderPracticeHub(); });
+      document.getElementById("filter-topic").addEventListener("change", renderPracticeHub);
+      document.getElementById("filter-diff").addEventListener("change", renderPracticeHub);
+      document.getElementById("filter-search").addEventListener("input", renderPracticeHub);
+      document.getElementById("filter-bookmark").addEventListener("change", renderPracticeHub);
+
+      // Mock & Sprints
+      document.getElementById("btnStartMixedMock").addEventListener("click", () => startMock("mixed"));
+      document.getElementById("btnStartTopicSprint").addEventListener("click", () => startMock("topic"));
+      document.getElementById("btnSubmitMockTop").addEventListener("click", promptSubmitMock);
+
+      // Formulas
+      document.getElementById("formula-search").addEventListener("input", renderFormulas);
+
+      // Scratchpad & Calculator
+      const drawer = document.getElementById("scratch-drawer");
+      document.getElementById("fabScratch").addEventListener("click", () => drawer.classList.toggle("open"));
+      document.getElementById("btnCloseScratch").addEventListener("click", () => drawer.classList.remove("open"));
+      document.getElementById("stab-notes").addEventListener("click", () => {
+        document.getElementById("stab-notes").classList.add("active");
+        document.getElementById("stab-calc").classList.remove("active");
+        document.getElementById("sbody-notes").style.display = "block";
+        document.getElementById("sbody-calc").style.display = "none";
+      });
+      document.getElementById("stab-calc").addEventListener("click", () => {
+        document.getElementById("stab-calc").classList.add("active");
+        document.getElementById("stab-notes").classList.remove("active");
+        document.getElementById("sbody-calc").style.display = "block";
+        document.getElementById("sbody-notes").style.display = "none";
+      });
+      document.getElementById("scratch-notes").addEventListener("input", (e) => {
+        state.notes = e.target.value;
+        saveNotesDebounced();
+      });
+      document.getElementById("btnClearNotes").addEventListener("click", () => {
+        document.getElementById("scratch-notes").value = "";
+        state.notes = "";
+        dbSaveProfile({ notes: "" });
+      });
+      document.getElementById("calc-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".calc-btn");
+        if (!btn) return;
+        const val = btn.getAttribute("data-val");
+        const disp = document.getElementById("calc-display");
+        if (val === "C") { calcExpr = ""; disp.value = "0"; }
+        else if (val === "DEL") { calcExpr = calcExpr.slice(0, -1); disp.value = calcExpr || "0"; }
+        else if (val === "=") {
+          if (!calcExpr) return;
+          try { calcExpr = String(safeEvalArithmetic(calcExpr)); disp.value = calcExpr; }
+          catch (err) { calcExpr = ""; disp.value = "Error"; }
+        } else {
+          calcExpr += val;
+          disp.value = calcExpr;
+        }
+      });
+
+      // Modal
+      document.getElementById("modal-cancel").addEventListener("click", closeModal);
+      document.getElementById("modal-confirm").addEventListener("click", () => { if (modalCallback) modalCallback(); });
+
+      // Export / Import Local Database Backup
+      document.getElementById("btnExportDB").addEventListener("click", () => {
+        const data = readLSDB();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "prepedge-backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      const importInput = document.getElementById("importDBFile");
+      document.getElementById("btnImportDB").addEventListener("click", () => importInput.click());
+      importInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            if (!parsed || typeof parsed !== "object" || !parsed.accounts) {
+              openModal("Invalid Backup File", "Please select a valid prepedge-backup.json file.", () => closeModal());
+              return;
+            }
+            writeLSDB(parsed);
+            if (activeProfile) loadLocalUserData(activeProfile.uid);
+            openModal("Backup Restored", "Your accounts and progress have been restored successfully!", () => closeModal());
+          } catch (err) {
+            openModal("Import Failed", "Could not read that JSON file.", () => closeModal());
+          }
+        };
+        reader.readAsText(file);
+        importInput.value = "";
+      });
+
+      renderDashboard();
+      renderPracticeHub();
+      renderFormulas();
+      renderLeaderboard();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
